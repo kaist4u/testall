@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="행정사 합격노트">
+<meta name="theme-color" content="#142847">
+<title>2027 제15회 일반행정사 합격노트 700</title>
+<link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="">
+<link id="favicon" rel="icon" type="image/png" href="">
+<style>
+:root {
+  --navy-900: #10213B;
+  --navy-800: #162D50;
+  --navy-700: #1F3C69;
+  --navy-100: #EBF1F8;
+  --gold-600: #B07D0A;
+  --gold-500: #C8961E;
+  --gold-400: #E2B84A;
+  --gold-100: #FDF7E7;
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --surface-sub: #F8FAFC;
+  --text: #1A2332;
+  --text-sub: #4B586B;
+  --muted: #718096;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --success: #0D7A5F;
+  --success-bg: #ECFDF5;
+  --warn: #B45309;
+  --warn-bg: #FFFBEB;
+  --danger: #C53030;
+  --danger-bg: #FEF2F2;
+  --radius: 14px;
+  --shadow-sm: 0 1px 3px rgba(16, 33, 59, 0.05);
+  --shadow-md: 0 6px 18px rgba(16, 33, 59, 0.08);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Solid opaque root & overscroll lock to prevent iPad top blur */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--navy-900);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg);
+}
+
+/* Opaque iPad status bar cap (NO backdrop-filter) */
+.top-cap {
+  height: var(--safe-top);
+  background-color: var(--navy-900);
+  flex-shrink: 0;
+}
+
+/* Top Bar - Solid Opaque */
+.topbar {
+  background-color: var(--navy-900);
+  color: #FFFFFF;
+  height: 54px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  border-bottom: 2px solid var(--gold-500);
+  z-index: 30;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-toggle-btn {
+  display: none;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #FFFFFF;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  font-size: 18px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--navy-800);
+  border: 1.5px solid var(--gold-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: #FFFFFF;
+}
+.brand-sub {
+  font-size: 11px;
+  color: #CBD5E1;
+  font-weight: 500;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dday-badge {
+  background: var(--navy-800);
+  border: 1px solid rgba(226, 184, 74, 0.55);
+  color: #FDE68A;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.timer-pill {
+  background: #FFFFFF;
+  color: var(--navy-900);
+  border: none;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+}
+.timer-pill.running {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+/* Workspace Layout: Left Direct-Subject Sidebar + Main Content */
+.shell {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+.sidebar {
+  width: 236px;
+  background: #FFFFFF;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 10px 16px;
+  z-index: 25;
+}
+
+.nav-section-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.4px;
+  padding: 10px 10px 5px;
+  text-transform: uppercase;
+}
+
+.side-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  margin-bottom: 3px;
+  transition: background 0.12s, color 0.12s;
+}
+.side-item:hover {
+  background: var(--surface-sub);
+}
+.side-item.active {
+  background: var(--navy-100);
+  color: var(--navy-900);
+  border-color: rgba(22, 45, 80, 0.22);
+  font-weight: 800;
+}
+.side-item .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.side-item .side-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.side-item .side-cnt {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 2px 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.side-item.active .side-cnt {
+  background: var(--navy-800);
+  color: #FDE68A;
+}
+
+/* Main Content */
+.main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.view {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px 20px 24px;
+}
+.view.active { display: block; }
+.view.study-view.active {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 14px 18px 16px;
+}
+
+/* Motivating Hero Banner */
+.hero-banner {
+  background: linear-gradient(135deg, #10213B 0%, #1F3C69 65%, #274B82 100%);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow-md);
+  border-left: 5px solid var(--gold-400);
+}
+.hero-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  color: #FDE68A;
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+}
+.hero-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.4px;
+}
+.hero-quote {
+  font-size: 13.5px;
+  color: #DCE6F2;
+  margin: 0;
+}
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Grids & Cards */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.card-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--navy-900);
+  margin: 0 0 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+.kpi-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.kpi-val {
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--navy-900);
+  margin: 4px 0 6px;
+  letter-spacing: -0.5px;
+}
+.kpi-sub {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.prog-wrap {
+  background: #E2E8F0;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.prog-bar {
+  height: 100%;
+  background: var(--navy-700);
+  border-radius: 999px;
+  transition: width 0.25s;
+}
+.prog-bar.gold { background: var(--gold-500); }
+.prog-bar.green { background: var(--success); }
+
+/* Buttons & Inputs */
+.btn {
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.btn-primary {
+  background: var(--navy-800);
+  color: #FFFFFF;
+  border-color: var(--navy-800);
+}
+.btn-gold {
+  background: var(--gold-500);
+  color: #FFFFFF;
+  border-color: var(--gold-500);
+}
+.btn-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: #FECACA;
+}
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12.5px;
+  border-radius: 7px;
+}
+
+.input, .select, .textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 9px;
+  font-size: 14.5px;
+  font-family: inherit;
+  color: var(--text);
+  background: #FFFFFF;
+  line-height: 1.55;
+}
+.input:focus, .select:focus, .textarea:focus {
+  outline: none;
+  border-color: var(--navy-700);
+  box-shadow: 0 0 0 3px rgba(31, 60, 105, 0.12);
+}
+
+/* Study View */
+.study-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.study-subj-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.stage-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.stage-1 { background: var(--navy-100); color: var(--navy-800); }
+.stage-2 { background: var(--gold-100); color: var(--gold-600); }
+
+.study-subj-name {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--navy-900);
+  letter-spacing: -0.3px;
+}
+
+/* Compact Major Group Chips */
+.group-bar {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 92px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.group-chip {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-sub);
+  color: var(--text-sub);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.group-chip.active {
+  background: var(--navy-800);
+  border-color: var(--navy-800);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+.group-chip.weak-chip.active {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #FFFFFF;
+}
+
+/* Split Study Workspace */
+.study-split {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.topic-panel, .editor-panel {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.topic-tools {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-sub);
+  flex-shrink: 0;
+}
+
+.topic-list {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px;
+}
+
+.topic-item {
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.topic-item:hover { background: var(--surface-sub); }
+.topic-item.active {
+  background: var(--navy-100);
+  border-color: var(--navy-700);
+}
+.topic-item-title {
+  font-size: 13.8px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.42;
+}
+.topic-item.active .topic-item-title {
+  color: var(--navy-900);
+  font-weight: 800;
+}
+.topic-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.st-none { background: #F1F5F9; color: #64748B; }
+.st-ing { background: #FEF3C7; color: #92400E; }
+.st-done { background: #D1FAE5; color: #065F46; }
+.st-weak { background: #FEE2E2; color: #991B1B; }
+.note-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-500);
+  display: inline-block;
+}
+
+/* Editor Panel */
+.editor-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-sub);
+  flex-shrink: 0;
+}
+.editor-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.editor-title-input {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--navy-900);
+  border: 1.5px solid transparent;
+  background: transparent;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+.editor-title-input:focus {
+  background: #FFFFFF;
+  border-color: var(--navy-700);
+  outline: none;
+}
+.editor-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.status-group {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.st-btn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.st-btn.active[data-st="none"] { background: #475569; color: #FFF; border-color: #475569; }
+.st-btn.active[data-st="ing"] { background: #D97706; color: #FFF; border-color: #D97706; }
+.st-btn.active[data-st="done"] { background: #0D7A5F; color: #FFF; border-color: #0D7A5F; }
+.st-btn.active[data-st="weak"] { background: #C53030; color: #FFF; border-color: #C53030; }
+
+.editor-body {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 20px 28px;
+}
+
+.field-box { margin-bottom: 16px; }
+.field-label {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--navy-900);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.field-label .tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-600);
+  background: var(--gold-100);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+.textarea {
+  min-height: 98px;
+  resize: vertical;
+  font-size: 14.8px;
+  line-height: 1.65;
+}
+.textarea.tall { min-height: 145px; }
+
+/* Mock Exam Graphs & Table */
+.chart-box {
+  background: var(--surface-sub);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+.chart-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--navy-900);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+}
+.data-table th {
+  background: var(--navy-800);
+  color: #FFFFFF;
+  padding: 10px 8px;
+  text-align: center;
+  font-weight: 700;
+}
+.data-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 8px 6px;
+  text-align: center;
+}
+.data-table input.score-in {
+  width: 60px;
+  text-align: center;
+  padding: 6px 4px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+/* Todo Item */
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  margin-bottom: 6px;
+  background: var(--surface-sub);
+}
+.todo-item.done .todo-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* Modal */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 33, 59, 0.55);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: #FFFFFF;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 460px;
+  padding: 22px;
+  box-shadow: 0 24px 48px rgba(0,0,0,0.22);
+}
+.timer-display {
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--navy-900);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  margin: 14px 0;
+}
+
+/* Sidebar Overlay for Portrait/Narrow screens */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 33, 59, 0.45);
+  z-index: 24;
+}
+
+@media (max-width: 980px) {
+  .menu-toggle-btn { display: inline-flex; }
+  .sidebar {
+    position: fixed;
+    top: calc(54px + var(--safe-top));
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.18);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-backdrop.open { display: block; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-2 { grid-template-columns: 1fr; }
+  .hero-banner { flex-direction: column; align-items: flex-start; }
+  .study-split { grid-template-columns: 270px 1fr; }
+}
+@media (max-width: 680px) {
+  .study-split {
+    grid-template-columns: 1fr;
+    grid-template-rows: 230px 1fr;
+  }
+  .dday-badge { display: none; }
+}
+
+/* Topic selection checkbox */
+.topic-check {
+  width: 17px;
+  height: 17px;
+  margin: 2px 6px 0 0;
+  accent-color: var(--navy-800);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.topic-select-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 7px;
+  font-size: 12px;
+}
+
+/* Print Option Pills */
+.opt-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.opt-btn {
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+.opt-btn.active {
+  background: var(--navy-100);
+  border-color: var(--navy-800);
+  color: var(--navy-900);
+}
+
+/* Print Area (Hidden on screen, visible only when printing) */
+#printArea {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+  html, body {
+    height: auto !important;
+    width: 100% !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    font-size: 10.5pt !important;
+  }
+  #app, .modal-backdrop, .sidebar-backdrop {
+    display: none !important;
+  }
+  #printArea {
+    display: block !important;
+    width: 100% !important;
+    background: #FFFFFF !important;
+    color: #111827 !important;
+  }
+  .p-header {
+    border-bottom: 2px solid #10213B;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .p-title { font-size: 16pt; font-weight: 800; color: #10213B; margin: 0; }
+  .p-meta { font-size: 9pt; color: #4B5563; }
+  .p-subj-banner {
+    background: #10213B !important;
+    color: #FFFFFF !important;
+    padding: 6px 12px;
+    font-size: 12pt;
+    font-weight: 800;
+    margin: 14px 0 8px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .p-topic-card {
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .p-topic-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .p-topic-title { font-size: 11.5pt; font-weight: 800; color: #10213B; }
+  .p-topic-group { font-size: 8.5pt; color: #64748B; }
+  .p-field { margin-bottom: 6px; }
+  .p-field-lbl { font-size: 9pt; font-weight: 800; color: #B07D0A; margin-bottom: 2px; }
+  .p-field-val { font-size: 9.8pt; white-space: pre-wrap; line-height: 1.5; color: #1F2937; }
+  .p-mnem-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+    font-size: 9.5pt;
+  }
+  .p-mnem-table th {
+    background: #EBF1F8 !important;
+    color: #10213B;
+    border: 1px solid #CBD5E1;
+    padding: 6px 8px;
+    text-align: left;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .p-mnem-table td {
+    border: 1px solid #CBD5E1;
+    padding: 6px 8px;
+    vertical-align: top;
+    white-space: pre-wrap;
+    line-height: 1.45;
+  }
+  .p-mnem-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top-cap"></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="메뉴 열기">☰</button>
+      <div class="brand" onclick="openView('dash')">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 5.5C4 4.4 4.9 3.5 6 3.5H19V18.5H6C4.9 18.5 4 19.4 4 20.5V5.5Z" stroke="#E2B84A" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M4 18.5C4 17.4 4.9 16.5 6 16.5H19" stroke="#E2B84A" stroke-width="2"/>
+            <path d="M9 8H15M9 11.5H14" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">행정사 합격노트 700</div>
+          <div class="brand-sub">2027 제15회 일반행정사 1·2차</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="dday-badge" id="topDday" onclick="openView('plan')">1차 D-? · 2차 D-?</div>
+      <button class="timer-pill" id="openTimerBtn" title="학습 타이머">
+        <span>⏱</span><span id="miniTimerText">00:00:00</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dash"></section>
+
+      <!-- DIRECT SUBJECT STUDY VIEW -->
+      <section class="view study-view" id="view-study"></section>
+
+      <!-- MOCK EXAMS WITH GRAPHS -->
+      <section class="view" id="view-mock">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-title">
+            <span>📈 모의고사 성적 추이 및 과목별 분석</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-sm btn-primary" id="mockTab1" onclick="setMockStage('1차')">1차 모의고사</button>
+              <button class="btn btn-sm" id="mockTab2" onclick="setMockStage('2차')">2차 모의고사</button>
+            </div>
+          </div>
+          <div id="mockStatsBar" style="margin-bottom:14px;"></div>
+          <div class="grid-2" style="margin-bottom:16px;">
+            <div class="chart-box">
+              <div class="chart-title">
+                <span>회차별 평균 점수 추이 (1~12회)</span>
+                <span style="font-size:11.5px; color:var(--success);">점선: 합격선 60점 / 과락 40점</span>
+              </div>
+              <div id="mockLineChart"></div>
+            </div>
+            <div class="chart-box">
+              <div class="chart-title">
+                <span>과목별 누적 평균 비교</span>
+                <span style="font-size:11.5px; color:var(--muted);">취약 과목 한눈에 확인</span>
+              </div>
+              <div id="mockBarChart"></div>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="mockTable"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAN & SCHEDULES -->
+      <section class="view" id="view-plan">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>🗓 시험 주요 일정 (D-Day 설정)</span>
+              <button class="btn btn-sm btn-gold" onclick="addScheduleRow()">+ 일정 추가</button>
+            </div>
+            <div id="scheduleEditorList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>📝 일일 학습 계획 & 공부시간</span>
+              <input type="date" id="planDatePicker" class="input" style="width:auto; padding:5px 9px; font-size:13px;" onchange="renderPlanView()">
+            </div>
+            <div id="planDayStats" style="margin-bottom:12px; font-size:13.8px; font-weight:700; color:var(--navy-800);"></div>
+            <div style="display:flex; gap:6px; margin-bottom:12px;">
+              <input type="text" class="input" id="planTodoInput" placeholder="해당 날짜의 학습 계획 추가">
+              <button class="btn btn-primary" onclick="addPlanTodo()">추가</button>
+            </div>
+            <div id="planTodoList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BACKUP -->
+      <section class="view" id="view-backup">
+        <div class="card" style="max-width:680px; margin:0 auto;">
+          <div class="card-title"><span>💾 학습 데이터 백업 및 복원</span></div>
+          <p style="font-size:14px; color:var(--text-sub); margin-top:0;">
+            작성한 700개 핵심주제 노트, 추가/수정한 주제, 12회분 모의고사 성적, 시험 일정, 일일 학습 계획 및 타이머 기록은 아이패드 브라우저에 자동 저장됩니다.
+            기기 변경이나 사파리 캐시 정리에 대비해 주기적으로 백업 파일을 보관하세요.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+            <button class="btn btn-primary" onclick="exportBackup()">📤 백업 파일(.json) 다운로드</button>
+            <label class="btn btn-gold" style="cursor:pointer;">
+              📥 백업 파일 불러오기
+              <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)">
+            </label>
+            <button class="btn btn-danger" onclick="resetAllData()">⚠️ 전체 초기화</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Timer Modal -->
+<div class="modal-backdrop" id="timerModal">
+  <div class="modal-box">
+    <div class="card-title">
+      <span>⏱ 학습 타이머</span>
+      <button class="btn btn-sm" onclick="closeTimerModal()">닫기</button>
+    </div>
+    <div style="display:flex; gap:6px; margin-bottom:10px;">
+      <button class="btn btn-sm btn-primary" id="tModeStop" onclick="setTimerMode('stopwatch')">스톱워치</button>
+      <button class="btn btn-sm" id="tModePomo25" onclick="setTimerMode('pomo25')">25분 집중</button>
+      <button class="btn btn-sm" id="tModePomo50" onclick="setTimerMode('pomo50')">50분 실전</button>
+    </div>
+    <select class="select" id="timerSubjectSelect" style="margin-bottom:8px;"></select>
+    <div class="timer-display" id="modalTimerDisplay">00:00:00</div>
+    <div style="display:flex; gap:8px; justify-content:center;">
+      <button class="btn btn-primary" id="timerStartPauseBtn" onclick="toggleTimer()">시작</button>
+      <button class="btn btn-gold" onclick="saveTimerSession()">오늘 공부시간 기록</button>
+      <button class="btn" onclick="resetTimer()">리셋</button>
+    </div>
+    <div id="todayLogList" style="margin-top:14px; max-height:140px; overflow-y:auto; font-size:12.5px; color:var(--text-sub);"></div>
+  </div>
+</div>
+
+<!-- Add Topic Modal -->
+<div class="modal-backdrop" id="addTopicModal">
+  <div class="modal-box">
+    <div class="card-title">
+      <span>➕ 새 핵심주제 추가</span>
+      <button class="btn btn-sm" onclick="closeAddTopicModal()">닫기</button>
+    </div>
+    <div class="field-box">
+      <div class="field-label">대주제 선택</div>
+      <select class="select" id="newTopicGroupSelect"></select>
+    </div>
+    <div class="field-box">
+      <div class="field-label">또는 새 대주제 직접 입력 (선택사항)</div>
+      <input type="text" class="input" id="newTopicCustomGroup" placeholder="비워두면 위에서 선택한 대주제에 추가됩니다">
+    </div>
+    <div class="field-box">
+      <div class="field-label">핵심주제 제목</div>
+      <input type="text" class="input" id="newTopicTitle" placeholder="예: 101 최신 개정법령 핵심 정리">
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn" onclick="closeAddTopicModal()">취소</button>
+      <button class="btn btn-primary" onclick="confirmAddTopic()">추가하기</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Print Modal -->
+<div class="modal-backdrop" id="printModal">
+  <div class="modal-box" style="max-width:490px;">
+    <div class="card-title">
+      <span>🖨 학습 내용 출력 · 두문자 암기장</span>
+      <button class="btn btn-sm" onclick="closePrintModal()">닫기</button>
+    </div>
+
+    <div class="field-label" style="margin-bottom:6px;">1. 출력 범위 선택</div>
+    <div class="opt-group" id="printScopeGroup">
+      <button class="opt-btn" data-scope="current" onclick="setPrintScope('current')">현재 주제 (1개)</button>
+      <button class="opt-btn" data-scope="selected" onclick="setPrintScope('selected')" id="optScopeSelected">선택한 주제 (0개)</button>
+      <button class="opt-btn" data-scope="subject" onclick="setPrintScope('subject')">현재 과목 전체</button>
+      <button class="opt-btn" data-scope="all" onclick="setPrintScope('all')">전체 7과목</button>
+    </div>
+
+    <div class="field-label" style="margin-bottom:6px;">2. 출력 형식 선택</div>
+    <div class="opt-group" id="printModeGroup">
+      <button class="opt-btn active" data-mode="full" onclick="setPrintMode('full')">📄 전체 노트 출력</button>
+      <button class="opt-btn" data-mode="mnemonic" onclick="setPrintMode('mnemonic')">⚡ 두문자·암기만 출력</button>
+    </div>
+
+    <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:14px; cursor:pointer; color:var(--text-sub);">
+      <input type="checkbox" id="printSkipEmpty" checked onchange="updatePrintPreviewCount()">
+      <span>기록된 내용이 비어있는 주제는 제외하고 출력</span>
+    </label>
+
+    <div id="printSummaryNote" style="padding:10px 12px; background:var(--surface-sub); border:1px solid var(--border); border-radius:9px; font-size:13px; color:var(--navy-900); margin-bottom:14px;"></div>
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+      <button class="btn btn-gold" onclick="downloadPrintableHtml()">📥 인쇄용 파일(.html) 저장</button>
+      <button class="btn btn-primary" onclick="executePrintNow()">🖨 바로 인쇄 (아이패드·PC)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dedicated Print Container -->
+<div id="printArea"></div>
+
+<script>
+const DEFAULT_CURRICULUM = [{"id": "c1_civil", "stage": "1차", "name": "민법총칙", "short": "민법총칙", "color": "#1B365D", "groups": [["01. 민법의 기본원리와 권리", ["001 민법의 법원(관습법·사실인 관습의 구별 및 효력)", "002 신의성실의 원칙과 사정변경·모순행위금지·실효", "003 권리남용금지의 원칙(주관적·객관적 요건과 효과)", "004 권리의 변동(원시취득·승계취득, 법률요건과 법률사실)", "005 형성권·청구권·항변권의 구별"]], ["02. 자연인과 권리능력·행위능력", ["006 자연인의 권리능력 발생·소멸과 출생 기준", "007 태아의 권리능력(개별적 보호주의·정지조건설·해제조건설)", "008 성년의 기준과 연령 계산", "009 의사능력 흠결의 효과와 부당이득 반환범위", "010 미성년자의 행위능력과 법정대리인의 동의·처분허락·영업허락", "011 피성년후견인의 행위능력과 취소할 수 없는 행위", "012 피한정후견인의 행위능력과 가정법원의 동의범위", "013 피특정후견인과 임의후견제도의 비교", "014 제한능력자의 상대방 보호제도(확답촉구권·철회권·거절권)", "015 제한능력자의 속임수(사술)와 취소권 배제 요건"]], ["03. 주소·부재·실종과 사망", ["016 주소·거소·현재지·가주소의 법률상 효과", "017 부재자의 재산관리(선임·권한·처분 허가)", "018 실종선고(보통·특별실종)와 사망간주 시점", "019 실종선고 취소와 선의의 제3자·직접취득자의 반환범위", "020 동시사망 추정과 대습상속"]], ["04. 법인의 성립·능력·기관", ["021 비영리 사단법인과 재단법인의 설립허가·정관", "022 법인의 설립등기·주사무소 이전 및 대항력", "023 재단법인 출연재산의 귀속시기(48조·186조)", "024 법인의 권리능력 제한", "025 법인의 불법행위능력(직무관련성·대표기관 책임)", "026 정관변경(사단·재단의 요건과 허가)", "027 이사의 대표권 제한과 등기 효력", "028 대표권 남용과 비진의표시 단서 유추", "029 임시이사와 특별대리인의 선임요건·권한", "030 직무집행정지 가처분과 직무대행자 권한", "031 사원총회 소집·결의방법과 사원권", "032 이사와 감사의 의무·감독 및 손해배상책임"]], ["05. 법인의 소멸과 비법인단체", ["033 법인의 해산사유·청산절차·잔여재산 귀속", "034 청산인의 채권신고 최고와 채권변제 제한", "035 비법인사단의 성립요건과 법인격 없는 재단", "036 비법인사단과 총유재산의 관리·처분", "037 비법인사단 소송의 대표권과 총회결의의 필요성"]], ["06. 물건", ["038 물건의 요건과 일물일권주의(명인방법·입목·수목 집단)", "039 부동산과 동산(정착물·독립 부동산)", "040 주물과 종물(요건·효력·저당권)", "041 원물·천연과실·법정과실"]], ["07. 법률행위의 성립·목적·해석", ["042 법률행위의 성립요건·효력요건(단독·계약·합동행위)", "043 법률행위 목적의 확정성·적법성과 강행규정·단속규정", "044 목적의 원시적·후발적 불능과 법률상·사실상 불능", "045 강행법규 위반 무효의 주장과 신의칙 제한", "046 반사회질서 법률행위(103조·이중매매)", "047 반사회질서 행위의 불법원인급여와 반환 제한", "048 불공정한 법률행위(폭리 요건·입증·전환)", "049 법률행위 해석(자연적·규범적·보충적·오표시무해)"]], ["08. 의사표시", ["050 진의 아닌 의사표시(비진의·제3자)", "051 통정허위표시와 은닉행위·채권자취소", "052 통정허위표시와 선의 제3자(전득자·파산관재인)", "053 착오 취소의 중요부분 요건과 입증책임", "054 동기의 착오와 계약 내용으로의 편입", "055 표의자 중과실과 상대방의 인식·이용에 따른 예외", "056 착오 취소와 담보책임·해제권의 경합", "057 제3자의 사기·강박과 상대방의 인식 및 제3자 보호", "058 기망행위의 요건과 부작위에 의한 기망", "059 강박의 요건과 의사결정 자유 완전 박탈 시 효과", "060 비진의표시·허위표시·착오의 구별 기준", "061 의사표시의 효력발생시기(도달주의·발신주의 예외)", "062 의사표시의 공시송달과 수령능력"]], ["09. 대리", ["063 대리의 3면관계와 임의대리권·법정대리권의 발생", "064 권한을 정하지 않은 대리인의 보존·이용·개량행위", "065 대리권 제한(자기계약·쌍방대리·공동대리)", "066 대리권 남용과 법정 소멸사유", "067 대리권 수여의 철회와 상대방에 대한 통지", "068 현명주의와 현명하지 않은 대리행위의 효과", "069 대리행위 하자와 본인의 지시·인식에 따른 판단", "070 복임권의 발생과 복대리인 선임·감독 책임", "071 복대리인의 지위 및 본인·상대방에 대한 법률효과", "072 대리권 수여표시에 의한 표현대리", "073 권한 넘은 표현대리(기본대리권·정당한 이유)", "074 대리권 소멸 후 표현대리(129·126조 경합)", "075 계약의 무권대리(추인·거절·최고·철회)", "076 무권대리인의 이행·손해배상 책임 및 단독행위", "077 표현대리 성립의 효과와 무권대리인 책임의 관계", "078 무권대리인의 상속과 본인의 추인거절 가능성"]], ["10. 무효·취소·조건·기한", ["079 일부무효와 무효행위 전환", "080 무효행위 추인(비소급효·신분행위)", "081 유동적 무효(토지거래허가구역)", "082 취소권자·방법·소급효·반환범위", "083 취소할 수 있는 행위의 추인과 법정추인", "084 취소권의 제척기간(기산점)", "085 정지조건·해제조건, 조건의 성취 및 성취방해", "086 시기·종기 및 기한의 이익과 상실", "087 불확정기한과 조건의 구별 및 성취 전 권리 보호"]], ["11. 기간과 소멸시효", ["088 기간 계산(초일불산입·말일)", "089 소멸시효와 제척기간 구별", "090 소멸시효 대상 권리(물권적 청구권 등)", "091 소멸시효 기산점: 이행기·조건·권리행사 가능 시점", "092 소멸시효 기산점: 법률상 장애와 사실상 장애", "093 소멸시효 기간(10년·3년·1년·판결채권)", "094 시효중단 사유와 각 권리행사의 효력", "095 채권 일부청구와 일부승인의 시효 효력 범위", "096 재판상 청구의 각하·기각·취하와 후속 권리행사", "097 시효중단의 인적 효력 범위와 중단 후 시효 진행", "098 시효정지 사유와 효력", "099 시효완성 효과 및 시효이익 포기 제한", "100 시효완성 후 채무승인과 독립 이해관계인의 원용"]]]}, {"id": "c1_adminlaw", "stage": "1차", "name": "행정법", "short": "행정법", "color": "#254E70", "groups": [["01. 행정법 통론·법치행정의 원리", ["001 통치행위의 개념·인정기준·사법심사", "002 법률우위·법률유보와 법률유보 학설", "003 행정법의 성문법원과 불문법원", "004 비례원칙(적합성·필요성·상당성)", "005 신뢰보호 원칙(요건·한계·실권)", "006 자기구속과 평등(재량준칙)", "007 부당결부금지의 원칙", "008 행정법 시간적 효력·소급입법", "009 공법관계와 사법관계의 구별", "010 행정법상 기간·주소·소멸시효"]], ["02. 행정법관계와 사인의 공법행위", ["011 행정주체·행정객체 및 공무수탁사인", "012 개인적 공권·무하자재량행사청구권·행정개입청구권", "013 특별행정법관계와 사법심사", "014 공법상 사무관리·부당이득", "015 사인의 공법행위(종류·하자·철회·보정)", "016 신고(자기완결적·수리를 요하는 신고)"]], ["03. 행정입법", ["017 법규명령의 한계·통제(포괄위임·재위임)", "018 행정규칙의 효력·법규명령 형식 행정규칙", "019 법령보충적 행정규칙"]], ["04. 행정행위의 종류·재량·부관", ["020 행정행위의 개념과 처분성", "021 기속과 재량·판단여지", "022 재량권 일탈·남용과 사법심사", "023 제3자효 행정행위·이웃소송·경업자소송", "024 하명·면제·인가·행정상 대리의 법적 성격", "025 허가·특허·예외적 승인의 성격과 효과 비교", "026 준법률행위적 행정행위(확인·공증·통지·수리)", "027 행정행위의 부관 유형", "028 부관의 가능성·한계·쟁송"]], ["05. 행정행위의 효력·하자·소멸", ["029 행정행위 성립·효력발생·공정력·구성요건적 효력", "030 존속력(불가쟁력·불가변력)·강제력", "031 무효와 취소 기준", "032 위헌 법률 근거 처분의 효력·집행력", "033 하자의 치유와 전환", "034 하자의 승계", "035 직권취소와 철회", "036 인허가 의제의 성립·법적 효과·쟁송대상"]], ["06. 행정계획·기타 행정작용·행정기본법", ["037 행정계획·계획재량·형량명령", "038 공법상 계약·사실행위·행정지도", "039 행정기본법상 제재처분 기준·이의신청·재심사"]], ["07. 행정절차·정보공개·개인정보", ["040 행정절차법 적용범위와 제외", "041 처분절차(기준·사전통지·의견청취·이유)", "042 절차하자의 독자적 위법성과 치유", "043 정보공개권자·비공개대상", "044 정보공개 결정절차·불복·제3자", "045 개인정보 수집·이용·제공 및 정보주체 권리", "046 개인정보 분쟁조정·손해배상"]], ["08. 행정상 의무이행 확보·행정조사", ["047 대집행 요건·절차·구제", "048 이행강제금(집행벌)", "049 직접강제·강제징수", "050 즉시강제(한계·영장주의)", "051 행정조사 원칙·절차·위법 효과", "052 행정형벌과 통고처분의 성격·절차", "053 행정질서벌(과태료)의 성립·부과·이의제기", "054 과징금·가산세·가산금", "055 공급거부·관허사업 제한·명단공표"]], ["09. 행정상 손해전보", ["056 국가배상법 2조 요건", "057 부작위·입법·사법작용 국가배상", "058 국가배상 성질·공무원 개인책임·구상권", "059 영조물 하자 배상", "060 배상책임자·비용부담자·이중배상금지·상호보증", "061 손실보상 요건·특별희생·이론", "062 손실보상 기준·내용", "063 수용유사·수용적 침해·희생보상·결과제거"]], ["10. 행정심판", ["064 행정심판 종류·위원회", "065 심판 청구기간·임시처분·집행정지·고지", "066 재결 종류·효력·직접처분·간접강제"]], ["11. 행정소송", ["067 항고소송 대상적격·거부처분", "068 원처분주의·재결주의·변경처분", "069 원고적격·협의 소익", "070 피고적격·기간·관할·심판전치", "071 취소소송 가구제(집행정지·가처분)", "072 취소소송 심리(직권·입증·처분사유 추가변경)", "073 취소소송 판결·기속력·기판력·간접강제", "074 무효등확인과 부작위위법확인", "075 당사자소송·민중소송·기관소송"]], ["12. 행정조직법·공무원법", ["076 행정기관의 종류와 행정관청·보조기관·자문기관", "077 행정관청의 권한과 권한 흠결의 효과", "078 권한의 위임·위탁·내부위임과 권한 귀속", "079 행정권한의 대리와 행위명의", "080 상급기관의 지휘·감독과 직무명령", "081 정부조직법상 중앙행정기관의 구성과 소속", "082 공무원의 임용·신분보장·결격과 당연퇴직", "083 공무원의 의무(성실·복종·청렴·정치적 중립)", "084 공무원 징계·직위해제·소청심사"]], ["13. 지방자치법", ["085 지방자치단체의 종류·법인격·구역", "086 지방자치단체 사무와 자치사무·위임사무", "087 조례 제정권 및 법률유보·상위법 위반", "088 규칙 제정권 및 조례와 규칙의 관계", "089 지방의회의 구성·의결사항·행정사무감사", "090 지방자치단체장의 권한·재의요구 및 제소", "091 국가의 지방자치단체에 대한 감독·시정명령", "092 지방자치단체 간 분쟁조정과 특별지방자치단체", "093 주민의 조례발안·주민투표·주민소환", "094 주민감사청구와 주민소송의 유형·요건"]], ["14. 경찰법·공물법·공용부담", ["095 경찰권 발동 근거·한계와 경찰비례원칙", "096 경찰책임의 귀속과 경찰책임자 이외의 자에 대한 조치", "097 경찰관 직무집행법상 경찰작용", "098 공물의 성립·공용개시·공용폐지", "099 공물의 일반사용·허가사용·특허사용", "100 공용부담의 종류, 공용수용의 절차와 효과"]]]}, {"id": "c1_publicadmin", "stage": "1차", "name": "행정학개론", "short": "행정학", "color": "#2E5A4C", "groups": [["01. 행정의 본질·기능·가치", ["001 행정 개념(광의·협의, 관리·통치·행태·발전)", "002 정치와 행정(이원론·일원론 변천)", "003 행정과 경영의 유사점·차이점", "004 행정국가론과 국가 기능의 변화", "005 행정가치(공익·정의·형평·능률·효과·민주·합법·가외성)", "006 사회적 자본(퍼트넘·콜먼·부르디외)"]], ["02. 시장·정부 실패와 공공서비스", ["007 시장실패의 원인과 정부개입의 논거", "008 공공재·요금재·공유자원·사적재의 유형 비교", "009 정부실패(내부성·파생적 외부효과·X비효율)", "010 시장형 공공서비스 제공수단(민영화·민간위탁·바우처)", "011 서비스의 공동생산과 시민 참여", "012 규제의 유형·포획이론·규제개혁"]], ["03. 행정학 주요 이론", ["013 과학적 관리론과 인간관계론", "014 행정행태론(제한합리성·가치/사실)", "015 생태론·체제론(리그스·프리즘·살라)", "016 신행정학(NPA)과 현상학", "017 공공선택(티부·오스트롬·중위투표자)", "018 신제도주의 세 유형", "019 신공공관리와 뉴거버넌스", "020 신공공서비스·탈신공공관리"]], ["04. 정책의제·정책분석 및 결정", ["021 정책 유형(로위·윌슨)", "022 의제설정의 과정과 무의사결정", "023 외부주도형·동원형·내부접근형 의제설정 비교", "024 정책네트워크·킹던 정책흐름", "025 정책문제 구조화·델파이기법·시계열 예측", "026 정책대안의 탐색·비교·평가와 비용편익분석의 원칙", "027 비용편익분석의 순현재가치·편익비용비·내부수익률", "028 결정모형 I(합리·만족·점증·혼합주사)", "029 결정모형 II(최적·쓰레기통·앨리슨·공공선택)"]], ["05. 정책집행·평가·변동", ["030 집행접근(하향·상향·통합)", "031 정책집행 유형(나카무라·스몰우드·매틀랜드)", "032 일선관료제와 순응·불응", "033 정책평가 유형과 인과관계 판단의 틀", "034 정책평가의 내적 타당성 및 위협요인", "035 정책평가의 외적 타당성 및 위협요인", "036 정책평가 실험설계", "037 정책변동·종결·옹호연합", "038 기획 원칙과 정책분석의 한계"]], ["06. 조직이론·구조와 유형", ["039 조직이론 변천", "040 조직구조 설계의 상황변수와 상황적합성", "041 집권화·분권화, 공식화, 복잡성의 구조적 관계", "042 조직환경의 자원의존이론·거래비용이론", "043 민츠버그 조직유형 5개", "044 관료제 특징과 병리·탈관료제", "045 조직 원리(계층·통솔범위·명령통일·분업·조정)", "046 계선·막료·위원회", "047 책임운영기관·공기업·준정부기관", "048 매트릭스·네트워크·학습조직·팀제"]], ["07. 조직행동·관리·성과", ["049 동기부여 내용이론", "050 동기부여 과정이론", "051 공공봉사동기(PSM)와 행정인의 동기", "052 리더십 특성이론·행동이론의 개념 및 유형", "053 상황적합적 리더십과 변혁적·거래적 리더십", "054 조직 의사전달의 유형·장애·개선방안", "055 협상·갈등관리 전략 및 집단사고", "056 조직문화·OD·MBO·TQM", "057 전략관리·SWOT·BSC·개혁저항", "058 성과관리의 투입·과정·산출·결과지표"]], ["08. 인사행정", ["059 엽관·실적·직업공무원제", "060 대표관료제·적극적 인사조치", "061 중앙인사기관 유형·인사혁신처", "062 계급제와 직위분류제", "063 개방형·공모직위·고위공무원단", "064 임용(모집·시험·채용·승진·전보)", "065 직무분석과 직무평가의 구별·평가방법", "066 근무성적평정의 목적·방법·평정자", "067 근무평정 오류: 관대화·중심화·후광효과 및 교정", "068 다면평가와 역량평가", "069 보수 원칙·연봉·성과상여금", "070 경력개발 및 교육훈련 평가", "071 사기·고충처리·징계·소청", "072 정치적 중립과 공무원 노조"]], ["09. 재무행정", ["073 예산의 개념·기능 및 전통적 예산원칙", "074 예산 분류(기능별·품목별·사업별 등)", "075 예산 종류", "076 예산결정이론", "077 예산제도 I(LIBS·PBS·PPBS)", "078 예산제도 II(ZBB·신성과·자본예산)", "079 예산과정(편성·심의·집행)", "080 예산 집행 중 이용·전용·이체의 구별", "081 예산 집행의 신축성 확보와 계속비·이월", "082 결산·회계검사", "083 발생주의·복식부기와 현금주의·단식부기", "084 국가재정법상 재정개혁", "085 주민참여·성인지·조세지출예산", "086 총액배분·자율편성 및 중기재정운용", "087 국가채무·관리재정수지·통합재정수지의 차이"]], ["10. 행정책임·윤리·개혁·디지털 행정", ["088 행정책임·행정통제", "089 행정윤리·부패와 윤리법제", "090 전자정부·디지털플랫폼·AI·정보격차", "091 행정개혁·작은정부 논쟁"]], ["11. 지방자치행정과 지방재정", ["092 지방자치 본질·계층·구역", "093 주민자치와 단체자치·기관통합형과 기관대립형", "094 지방 사무배분·사무 종류", "095 기관구성·지방의회", "096 주민참여(투표·발안·소환·감사·소송)", "097 지방재정·자립도·자주도", "098 지방재정조정제도의 목적과 조정교부금", "099 중앙·지방 관계와 특별지자체", "100 지방교부세와 국고보조금의 재원·기능 비교"]]]}, {"id": "c2_contract", "stage": "2차", "name": "민법(계약)", "short": "민법계약", "color": "#7C2D12", "groups": [["01. 계약의 본질·성립·약관", ["001 계약자유와 제한(체결강제·약관규제)", "002 계약 유형(쌍무·편무·유상·무상·낙성·요물·계속)", "003 청약의 개념·유인과 구속력·철회 제한", "004 계약성립에서 본질적 사항 합의의 의미", "005 예비적 합의·가계약금의 법률관계", "006 승낙기간 유무와 청약의 실효", "007 승낙의 개념·승낙의 변경과 새로운 청약", "008 승낙의 연착과 청약자의 연착통지 의무", "009 격지자간 계약성립시기", "010 의사실현·교차청약", "011 약관 구속력·편입통제(명시·설명)", "012 약관 해석(개별약정·객관·작성자 불이익)"]], ["02. 계약체결상 과실·계약의 이행과 책임", ["013 계약교섭 부당파기·손해배상", "014 원시적 불능과 계약체결상 과실의 요건·효과", "015 계약체결상의 설명의무와 보호의무 위반", "016 불완전이행·채무불이행 유형", "017 이행보조자의 고의·과실", "018 손해배상 범위(통상·특별·손익·과실상계)", "019 손해배상 예정·위약벌·감액", "020 채권자지체(수령지체)", "021 쌍무계약에서 이행제공의 방법과 이행지체 성립"]], ["03. 쌍무계약의 효력과 위험부담", ["022 동시이행항변권 성립요건", "023 동시이행항변권 확장(원상회복·보증금·영수증)", "024 선이행의무와 동시이행항변권의 제한", "025 동시이행항변권 효과", "026 불안의 항변권의 성립요건과 적용 사례", "027 채무자 위험부담주의", "028 채권자 귀책·수령지체 중 위험부담", "029 대상청구권·위험부담"]], ["04. 제3자를 위한 계약", ["030 제3자를 위한 계약의 성립과 3면관계", "031 제3자를 위한 계약의 기본관계·대가관계의 하자", "032 수익의 의사표시와 제3자의 수익권 취득", "033 제3자 수익권 발생 전후 계약변경·소멸", "034 낙약자 항변·요약자 해제·부당이득"]], ["05. 계약의 해제·해지", ["035 법정해제 I(이행지체·최고·정기행위)", "036 이행불능·불완전이행·부수채무 위반에 의한 법정해제", "037 이행거절이 명백한 경우의 최고 없는 해제", "038 사정변경에 의한 해제·해지", "039 해제권 행사방법·불가분성", "040 해제 효과(직접효과설·청산관계설)", "041 해제와 제3자 보호의 기본 법리", "042 해제 전후 제3자의 등기·권리취득에 따른 보호", "043 해제에 따른 담보권·임차권의 존속 판단", "044 원상회복(금전이자·사용이익)", "045 해제와 손해배상", "046 합의해제·실권약관", "047 계속적 계약 해지"]], ["06. 증여·매매·교환", ["048 증여자의 망은·재산상태 악화에 따른 해제", "049 서면에 의하지 않은 증여의 해제와 이행부분", "050 정기·부담부·사인증여", "051 매매 예약·예약완결권", "052 해약금계약의 성립과 해약금 해제의 방법", "053 이행기의 약정 및 이행의 착수 판단", "054 계약금과 위약금 약정 및 손해배상", "055 계약금 일부만 교부한 경우 해약금 해제의 제한", "056 매도인 이전의무·과실 귀속·대금 거절", "057 매도인 담보책임 성질·채무불이행 경합", "058 권리 전부 타인 귀속 담보책임", "059 권리 일부 타인 귀속", "060 수량 부족·일부 멸실", "061 용익적 권리 제한·담보책임", "062 저당권·전세권 행사 담보책임", "063 특정물·종류물의 하자담보책임 및 경매 특례", "064 매매 목적물 하자와 계약목적 불달성에 따른 해제", "065 환매·재매매예약·교환"]], ["07. 소비대차·사용대차", ["066 소비대차·이자·준소비대차", "067 사용대차·권리의무·종료"]], ["08. 임대차의 성립·효력·종료", ["068 임대차 성립·존속·묵시갱신", "069 임대인 수선·방해제거·차임감액", "070 차임·2기 연체·보증금", "071 보증금 공제·채권 양도·전부명령", "072 임차인 필요비·유익비·원상회복특약", "073 부속물매수청구권", "074 토지 임차 갱신·지상물매수", "075 무단양도·전대와 배신행위론", "076 동의 전대차·전차인 보호", "077 임차물 멸실과 임차인의 반환·원상회복의무", "078 임대차 종료와 보증금반환채권의 소멸시효·점유", "079 임차물 화재 시 임차 부분·외부 부분의 손해 및 증명책임"]], ["09. 주택임대차·상가건물 임대차", ["080 주택·상가 임대차의 대항력과 보호법 적용", "081 주택임대차의 계약갱신요구권과 갱신거절 사유", "082 주택임대차의 우선변제권·임차권등기명령", "083 상가임대차의 계약갱신요구권과 적용 범위", "084 상가임대차의 권리금 회수기회 보호와 손해배상"]], ["10. 고용·도급·여행·현상광고", ["085 고용계약 의의·의무·해지", "086 도급 완성건물 소유권", "087 도급 보수·저당권설정청구", "088 도급의 하자보수·손해배상·해제 및 제척기간", "089 도급인의 임의해제권 및 파산에 따른 계약 종료", "090 도급 목적물의 미완성과 하자 있는 완성의 구별", "091 도급 중도 해제와 기성고 보수·정산", "092 여행계약·담보책임·해제", "093 현상광고·철회·우수현상광고"]], ["11. 위임·임치·조합·화해", ["094 위임·선관주의·비용선급·상호해지", "095 임치·주의의무·소비임치", "096 조합 성립과 조합재산의 합유", "097 조합의 업무집행·존속·해산 및 청산", "098 조합원 탈퇴와 지분환급액 산정", "099 조합 채권자의 권리행사와 조합원의 대외 채무책임", "100 화해 창설효·착오 취소 제한"]]]}, {"id": "c2_procedure", "stage": "2차", "name": "행정절차론", "short": "행정절차론", "color": "#4C1D95", "groups": [["01. 행정절차법 총칙·당사자·송달", ["001 행정절차법 목적·적용범위·적용제외", "002 신의성실·신뢰보호·투명성", "003 관할·협조·행정응원", "004 당사자등 자격·승계·대표자·대리인", "005 송달 방법과 효력", "006 기간 및 기한 특례"]], ["02. 신청에 대한 처분·처리기간·신고·확약", ["007 처분 신청의 방법·접수·보완 절차", "008 처분 신청의 실체적 요건과 형식적 보완의 한계", "009 다수 행정청이 관여하는 처분과 처리기간 설정", "010 처리기간 도과 후 처리 의무와 부작위 판단", "011 처분기준 설정·공표", "012 신고 요건·효력", "013 공법상 신고와 수리거부의 처분성", "014 확약의 성립요건·효력·실효와 철회"]], ["03. 침익적 처분과 사전통지·의견청취", ["015 사전통지의 적용 대상과 통지의무", "016 거부처분과 침익적 처분의 사전통지 대상 비교", "017 사전통지서의 구체적 기재사항 및 의견제출 기간", "018 사전통지·의견청취의 법정 생략사유와 판단 기준", "019 청문·공청회·의견제출의 선택 기준", "020 의견제출·반영"]], ["04. 청문·공청회", ["021 청문주재자의 선정·제척·기피·회피", "022 청문 증거조사·조서·주재자 의견서", "023 청문 당사자의 자료제출·열람복사·반론권", "024 청문 불출석 처리와 청문 통지 하자", "025 청문 재개·결과 반영", "026 공청회·전자공청회"]], ["05. 처분의 방식·이유·절차 하자", ["027 이유제시제도의 목적·대상·예외", "028 이유제시의 구체성과 소송상 처분사유 추가·변경", "029 처분의 정정·불복방법 고지", "030 처분의 문서주의와 전자문서·긴급처분의 특례", "031 절차위반의 위법성·하자의 치유와 승계"]], ["06. 입법예고·행정예고·행정지도·계획", ["032 입법예고 대상·예외·방법·기간", "033 행정예고 대상·예외·기간", "034 행정지도(임의성·불이익금지·방식)", "035 위반사실 등의 공표", "036 행정계획 수립의 절차적 통제·참여"]], ["07. 정보공개법", ["037 정보공개법 목적·정의·원칙", "038 청구권자·기관 의무·사전 공표", "039 정보공개에서 보유·관리 정보와 정보 부존재", "040 정보공개 비공개사유 제1~4호", "041 내부검토·의사결정 과정", "042 개인정보·법인 영업비밀", "043 정보공개 비공개 사유의 구체적 판단 및 기간", "044 투기 우려 등 비공개사유와 공개 여부 판단", "045 부분공개의 분리 가능성과 공개방법", "046 청구방법·이송·반복청구", "047 정보공개 결정기간·연장 및 제3자 의견청취", "048 제3자의 비공개 요청과 공개결정에 대한 불복", "049 정보공개심의회", "050 전자 공개·즉시처리·비용", "051 정보공개위원회", "052 청구인의 정보공개 불복수단과 비공개 심리", "053 정보공개 청구인과 제3자의 이의신청·심판·소송 비교"]], ["08. 개인정보 보호법", ["054 개인·가명·민감·고유식별정보 정의", "055 정보주체의 열람·정정/삭제·처리정지·전송 요구권", "056 개인정보 정정·삭제와 법률상 보존의무 충돌", "057 자동화된 결정에 대한 거부·설명요구", "058 수집·이용·동의", "059 제3자 제공·목적 외 이용 제공", "060 처리위탁과 제3자 제공", "061 민감·고유식별·주민번호", "062 고정형·이동형 영상정보 처리", "063 가명정보 처리·결합·재식별 금지", "064 파기·안전조치·개인정보 처리방침", "065 개인정보 보호책임자 지정 및 개인정보 영향평가", "066 개인정보 유출 통지·신고 및 유출 대응", "067 국외 이전과 중지명령", "068 분쟁조정·집단·단체소송·배상"]], ["09. 행정조사기본법", ["069 행정조사 정의·범위·원칙", "070 조사 근거(임의조사·주기·방법)", "071 조사운영계획·대상 선정", "072 출석·진술·자료·현장조사", "073 시료채취·영치", "074 공동조사와 중복조사의 제한", "075 조사의 사전통지·생략 및 조사연기 신청", "076 중복조사 허용의 예외와 조사원 교체신청", "077 조사대상자의 의견제출·조사결과 통지·자율신고", "078 정보통신 조사·제3자 보충조사"]], ["10. 행정규제기본법", ["079 규제 정의·유형·범위·규제법정주의", "080 규제 원칙·영향분석·자체심사·의견수렴", "081 규제 존속·재검토기한", "082 규제개혁위원회·심사", "083 기존규제 정비·신문고·입증책임", "084 규제등록·공표·개선권고·점검", "085 신기술·신서비스 우선허용과 사후규제"]], ["11. 질서위반행위규제법", ["086 질서위반행위규제법 적용·법정주의·시간/장소", "087 성립요건(고의과실·위법착오·연령·심신)", "088 다수인·수개 행위·법인책임", "089 과태료 부과(사전·자진납부·기간)", "090 과태료 이의제기·법원재판 및 즉시항고", "091 과태료 약식재판 이의의 제기·취하·각하", "092 징수·가산금·체납자 제재"]], ["12. 주민등록·가족관계등록", ["093 주민등록 대상·신고의무·전입", "094 사실조사·직권조치·이의신청", "095 주민등록표 열람·등초본·피해자 보호", "096 주민등록증 발급·모바일·번호 변경", "097 해외체류자·재외국민 주민등록 특례", "098 가족관계등록법상 출생신고의 신고의무자·기간·절차", "099 가족관계등록법상 출생통보와 출생신고의 관계", "100 가족관계등록부의 정정과 법원 허가"]]]}, {"id": "c2_office", "stage": "2차", "name": "사무관리론", "short": "사무관리론", "color": "#0F766E", "groups": [["01. 민원처리법의 총칙·민원인과 행정기관", ["001 민원처리법의 목적·정의·다른 법률과의 관계", "002 민원인의 범위 및 법정 제외 대상", "003 행정기관의 범위 및 위임·위탁기관", "004 민원 종류(법정·질의·건의·기타·고충)", "005 민원담당자의 기본 의무와 민원인의 권리·의무", "006 민원실 설치·기능·정보제공", "007 사회적 배려 대상자 편의", "008 민원담당자의 전문성 확보 및 근무환경 개선", "009 민원담당자 보호를 위한 기관장의 보호조치"]], ["02. 민원 신청·접수·보완·이송", ["010 민원 신청·접수의 기본원칙과 접수 거부 금지", "011 서면·전자·구술 신청의 적용 기준", "012 전자적 접수 및 접수증 발급", "013 흠 있는 민원문서의 보완요구·취하·반려", "014 민원문서 이송", "015 불필요한 서류요구 금지 및 확인 의무", "016 본인정보 공동이용 요구 및 구비서류 간소화", "017 민원문서 이첩·개인정보 보호", "018 거짓·부정 신청 민원 처리"]], ["03. 민원 처리기간·결과통지·수수료·전자민원", ["019 민원 접수·처리의 표시 및 처리기간 설정", "020 시간·일 단위 처리기간의 산정과 제외일", "021 서류 보완 소요기간 등 처리기간 불산입 사유", "022 민원 처리기간의 연장요건·통지", "023 처리 진행상황 안내와 중간통지", "024 민원 처리결과의 통지·문서주의", "025 법정민원 처리기간 단축·신속처리", "026 무인민원발급·어디서나 민원", "027 전자민원창구·국민신문고", "028 특정 민원 일괄처리·통합전자민원", "029 전자증명서의 발급·제출과 출력물의 취급", "030 민원 수수료 징수·감면과 반환"]], ["04. 복합·반복·다수인관련민원과 사전심사", ["031 반복·중복 민원 종결", "032 다수인관련민원 관리·대표자", "033 복합민원·주무부서·실무심의회", "034 민원후견인", "035 사전심사청구 제도의 목적·절차", "036 사전심사청구 대상과 정식 신청의 처리", "037 민원조정위원회의 구성·운영", "038 민원조정위원회의 심의 대상과 생략 사유"]], ["05. 고충민원·불복·민원제도 개선", ["039 법정민원 거부처분에 대한 이의신청 절차", "040 민원 이의신청과 행정심판·행정소송의 관계", "041 고충민원 신청·조사·처리", "042 고충민원 특례·시정권고·의견표명", "043 민원처리기준표", "044 민원제도 개선·기본지침·국민제안", "045 민원처리 확인점검·민원심사관", "046 거부·지연 시정요구와 감사", "047 위법·부당 민원 구제수단 비교", "048 민원편람·서식 간소화", "049 행안부 개선권고·실태조사·평가"]], ["06. 공문서의 종류·작성·등록", ["050 행정업무 운영·혁신 규정 목적·용어", "051 공문서 종류·성립 시점·효력 발생", "052 문서처리 원칙", "053 공문서 작성 일반원칙과 표현·표기", "054 공문서 두문·본문·결문 및 항목·끝 표시", "055 문서 수정·삭제·삽입·쪽 번호·간인", "056 문서등록번호·시행번호와 수신자 표기", "057 외국어 문서·다국어 서식"]], ["07. 공문서의 기안·검토·결재·시행", ["058 기안 원칙·공동명의·발의/보고", "059 일괄·공동지시·수정·서식기안", "060 검토·협조·다른 의견 표시", "061 결재·전결·대결의 의의와 구별", "062 문서등록 및 시행문의 작성·시행", "063 결재권한·전결규정과 위반 시 문제", "064 발신명의·관인 날인·생략", "065 문서 발신 방법 및 재발신", "066 전자문서와 종이문서의 시행 방법", "067 수신자 지정과 경유 문서의 처리"]], ["08. 공문서 접수·유통·전자문서·기록물관리", ["068 접수·배부·반송·재배부", "069 공람·처리담당자 지정", "070 전자문서·업무관리시스템의 운영 원칙", "071 행정전자서명·유통지원센터", "072 전자문서 도달 시점과 전산장애 시 처리", "073 문서 보존·이관·폐기·기록물법", "074 비밀·대외비 문서·보안", "075 문서의 공개구분과 기록물 분류기준"]], ["09. 서식 및 관인 관리", ["076 서식 제정의 법적 근거 및 형식", "077 서식의 승인·개정·폐지 절차", "078 서식의 설계·전자화·공통서식 활용", "079 관인 종류·청인·직인·특수·전자이미지", "080 관인 규격·글씨·재료·등록·폐기", "081 관인 공고·사고보고·지자체 공인"]], ["10. 행정업무 혁신·협업·지식행정·정책관리", ["082 행정업무 혁신 대상", "083 혁신 추진체계·계획·지원·자문", "084 행정협업 과제·협업시스템", "085 협업 촉진·책임관·평가", "086 지식행정 활성화", "087 업무편람·행정편람·직무편람", "088 정책연구 관리체계와 연구과제 선정", "089 정책실명제·국민신청실명제", "090 정책연구 결과 공개 원칙과 예외", "091 행정정보 공유·데이터기반 행정"]], ["11. 사무관리 효율화·사무개선", ["092 업무 인계·인수", "093 업무분장·직무대리 효율화", "094 영상회의·회의 효율화", "095 보고사무 관리", "096 기관 업무관리 점검·감사·평가", "097 행정업무 실태 확인·점검·포상", "098 사무개선의 개념·목적·절차와 개선 대상 선정", "099 브레인스토밍·브레인라이팅·델파이 등 집단 발상기법", "100 업무과정 재설계(BPR) 및 업무 표준화"]]]}, {"id": "c2_practice", "stage": "2차", "name": "행정사실무법", "short": "행정사실무", "color": "#9A3412", "groups": [["01. 행정심판의 의의·대상·심판 유형", ["001 행정심판 의의·기능·특별행정심판", "002 행정심판 대상인 처분과 부작위의 개념 및 제외사항", "003 취소·무효확인·의무이행심판의 목적과 유형별 요건", "004 거부처분의 성립요건과 신청권 인정", "005 부작위 성립의 상당한 기간과 법률상 의무", "006 취소심판과 의무이행심판의 청구취지 선택"]], ["02. 위원회와 심판 당사자", ["007 행정심판위원회 설치·관할", "008 위원회 구성·임기·신분·소/전문위원회", "009 위원 제척·기피·회피", "010 청구인 적격", "011 지위승계·선정대표자·대리인", "012 피청구인 적격·경정", "013 심판 참가(허가·요구)", "014 국선대리인"]], ["03. 심판청구·청구기간·고지", ["015 청구서 기재·제출", "016 피청구인 접수 조치·답변서", "017 심판청구기간의 원칙 및 불가항력 예외", "018 심판청구기간의 특례: 오고지·불고지·무효확인·부작위", "019 청구 변경", "020 청구 취하·보정", "021 청구기간 기산점과 변경처분의 청구기간 문제", "022 행정심판 고지 의무(직권 및 신청에 의한 고지)", "023 전자정보처리조직·온라인 심판"]], ["04. 임시구제·심리·조정", ["024 집행정지의 요건·절차·효력 및 취소", "025 임시처분의 성립요건과 보충성", "026 심리원칙(직권·서면/구술·비공개)", "027 증거조사·자료제출·병합분리", "028 거부처분에 대한 집행정지·임시처분 선택 사례", "029 조정제도"]], ["05. 재결의 종류·효력 및 집행", ["030 재결 기간·방식·송달·효력", "031 재결 종류", "032 사정재결·무효확인 제외", "033 재결 범위·불고불리·불이익변경금지", "034 재결 기속력의 내용: 반복금지·재처분 의무", "035 직접처분의 요건·절차와 한계", "036 간접강제의 요건·결정과 효과", "037 재심판청구 금지", "038 인용재결 후 새로운 사유에 의한 재거부의 적법성", "039 절차상 하자로 취소된 처분의 재처분 가능성", "040 재결 불이행 상황에서 직접처분·간접강제의 선택", "041 시정조치 요청·재결례 공개", "042 증거서류 반환·비용·벌칙", "043 행정심판·이의신청·재심사 비교"]], ["06. 행정사법: 업무범위·자격·시험·교육", ["044 행정사법의 목적 및 행정사의 법정 업무", "045 일반·해사·외국어번역행정사의 업무 구분", "046 업무제한과 타 전문자격", "047 자격요건·결격사유", "048 시험과목·면제·부정행위", "049 행정사의 실무교육과 연수교육", "050 행정사 자격증 발급·재발급·대여금지"]], ["07. 행정사법: 업무신고·사무소·법인·휴폐업", ["051 업무신고의 수리·수리거부 및 신고확인증", "052 사무소 설치·명칭 제한", "053 합동사무소 설치·운영", "054 사무소 이전·휴폐업 신고·사무원", "055 신고사항 변경 및 업무개시", "056 행정사법인의 설립인가·구성원·업무집행", "057 휴폐업·재개업 시 종전 행정제재 승계"]], ["08. 행정사법: 권리·의무·금지·감독·제재", ["058 행정사의 보수청구·협조요청 등 권리", "059 행정사의 성실·품위·비밀유지 및 업무처리부", "060 영수증 발급·보수 관련 의무와 위임사무 처리", "061 명의대여·부당 알선 등 행정사의 금지행위", "062 지도감독·검사·권한위임", "063 자격취소·업무정지", "064 징계 종류·절차·청문", "065 대한행정사회 설립·가입·회칙·감독", "066 공제·손해배상책임 보장", "067 벌칙·과태료", "068 사실확인증명 업무와 증명서 발급 범위"]], ["09. 비송사건절차법: 총칙·관할·당사자·법원 직원", ["069 비송사건 의의·특징·민사소송 비교", "070 비송사건 적용범위 및 토지관할·우선관할", "071 비송사건 관할의 표준시와 관할법원 지정", "072 관할 위반 사건의 이송과 재판관의 제척·기피·회피", "073 이송결정의 불복과 이송 후 관할", "074 비송사건 법원 직원의 제척·기피·회피 특칙", "075 당사자능력·절차능력·대리"]], ["10. 비송사건절차법: 절차 개시·심리·증거", ["076 비송사건의 신청 방식·취하·변경", "077 비송 심리의 비공개 및 구술·서면 심리", "078 비송의 증거조사·검사 참여", "079 심문조서·소명·기간의 특칙", "080 비송기일 통지와 기일 불출석의 효과", "081 신청 비송·직권 비송의 개시 및 종료", "082 직권탐지주의와 당사자의 주장·증명"]], ["11. 비송사건절차법: 재판·불복·비용·집행", ["083 비송 재판의 결정 방식과 효력", "084 비송 재판의 취소·변경 요건과 한계", "085 항고·즉시항고·재항고의 기본 요건과 기간", "086 항고법원의 재판 방식과 처리", "087 비송비용·상환·집행", "088 즉시항고 대상 재판의 취소·변경 제한", "089 비송 재판의 고지 상대방과 방법", "090 비송 재판의 항고권자와 항고이익", "091 비송 항고의 집행정지 여부 및 정지 결정"]], ["12. 비송사건절차법: 민사비송·상사비송·과태료", ["092 민사비송: 법인의 감독·해산·청산 관련 사건", "093 민사비송: 법인의 임시이사·특별대리인 선임", "094 민사비송 II(신탁·재판상 대위)", "095 민사비송 III(보존·공탁·보관·감정)", "096 상사비송: 회사설립·소수주주 권리 관련 사건", "097 상사비송: 검사인 선임과 주식매수가액 결정", "098 상사비송: 직무대행자·해산명령 관련 사건", "099 상사비송 III(청산·사채권자집회)", "100 과태료 사건 관할·재판·집행"]]]}];
+const STORAGE_KEY = "admin_exam_2027_v1";
+
+const QUOTES = [
+  "합격은 거창한 결심이 아니라, 오늘 정리한 핵심주제 한 페이지에서 만들어집니다.",
+  "700개의 핵심주제를 구조로 꿰면, 시험장의 모든 문제는 익숙한 논점으로 보입니다.",
+  "반복은 기억을 실력으로 바꾸고, 정리는 불안을 확신으로 바꿉니다.",
+  "오늘의 1시간 집중이 2027년 최종 합격의 가장 확실한 근거가 됩니다."
+];
+
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function buildInitialState() {
+  const subjects = DEFAULT_CURRICULUM.map(s => {
+    let idx = 1;
+    const topics = [];
+    s.groups.forEach(([gName, tList]) => {
+      tList.forEach(title => {
+        topics.push({
+          id: `${s.id}_${idx++}`,
+          group: gName,
+          title: title,
+          status: "none",
+          reads: 0,
+          f1: "", f2: "", f3: "", f4: ""
+        });
+      });
+    });
+    return { id: s.id, stage: s.stage, name: s.name, short: s.short, color: s.color, topics };
+  });
+
+  const mocks1 = Array.from({length: 12}, (_, i) => ({ round: i+1, s1: "", s2: "", s3: "", memo: "" }));
+  const mocks2 = Array.from({length: 12}, (_, i) => ({ round: i+1, s1: "", s2: "", s3: "", s4: "", memo: "" }));
+
+  return {
+    subjects,
+    mocks: { "1차": mocks1, "2차": mocks2 },
+    schedules: [
+      { id: "sc1", name: "제15회 1차 원서접수", date: "2027-04-19", pin: false },
+      { id: "sc2", name: "제15회 1차 시험일", date: "2027-05-29", pin: true, tag: "1차" },
+      { id: "sc3", name: "제15회 1차 합격자 발표", date: "2027-06-30", pin: false },
+      { id: "sc4", name: "제15회 2차 원서접수", date: "2027-07-26", pin: false },
+      { id: "sc5", name: "제15회 2차 시험일", date: "2027-10-02", pin: true, tag: "2차" },
+      { id: "sc6", name: "제15회 최종 합격자 발표", date: "2027-12-01", pin: false }
+    ],
+    todos: {},
+    studyLogs: {},
+    lastStudy: { subjId: "c1_civil", topicId: null }
+  };
+}
+
+let state = null;
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      state = JSON.parse(raw);
+      if (!state.lastStudy) state.lastStudy = { subjId: "c1_civil", topicId: null };
+      return;
+    }
+  } catch (e) {}
+  state = buildInitialState();
+  saveState();
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch (e) { alert("저장 공간이 부족합니다. 백업 후 정리해 주세요."); }
+}
+
+// Navigation & UI State
+let currentView = "dash"; // dash, study, mock, plan, backup
+let activeSubjId = "c1_civil";
+let activeGroup = "ALL";
+let activeTopicId = null;
+let searchQuery = "";
+let mockStage = "1차";
+
+// iPad Pictorial Home Screen Icon
+function generateAppIcon() {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext("2d");
+
+  const grad = ctx.createLinearGradient(0, 0, 512, 512);
+  grad.addColorStop(0, "#10213B");
+  grad.addColorStop(1, "#1F3C69");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 512, 512);
+
+  ctx.strokeStyle = "#E2B84A";
+  ctx.lineWidth = 14;
+  ctx.strokeRect(28, 28, 456, 456);
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.beginPath();
+  ctx.roundRect(120, 108, 272, 232, 20);
+  ctx.fill();
+
+  ctx.fillStyle = "#10213B";
+  ctx.fillRect(148, 108, 18, 232);
+
+  ctx.strokeStyle = "#C8961E";
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.moveTo(276, 154); ctx.lineTo(276, 274);
+  ctx.moveTo(216, 184); ctx.lineTo(336, 184);
+  ctx.moveTo(236, 274); ctx.lineTo(316, 274);
+  ctx.stroke();
+
+  ctx.fillStyle = "#E2B84A";
+  ctx.beginPath(); ctx.arc(216, 218, 22, 0, Math.PI); ctx.fill();
+  ctx.beginPath(); ctx.arc(336, 218, 22, 0, Math.PI); ctx.fill();
+
+  ctx.fillStyle = "#FDE68A";
+  ctx.font = "bold 54px -apple-system, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("행정사 700", 256, 422);
+
+  const url = c.toDataURL("image/png");
+  document.getElementById("apple-touch-icon").href = url;
+  document.getElementById("favicon").href = url;
+}
+
+function calcDday(dateStr) {
+  if (!dateStr) return "-";
+  const target = new Date(dateStr + "T00:00:00");
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = Math.round((target - today) / 86400000);
+  if (diff === 0) return "D-Day";
+  return diff > 0 ? `D-${diff}` : `D+${Math.abs(diff)}`;
+}
+
+function updateTopDday() {
+  const s1 = state.schedules.find(s => s.tag === "1차") || state.schedules[1];
+  const s2 = state.schedules.find(s => s.tag === "2차") || state.schedules[4];
+  const t1 = s1 ? `1차 ${calcDday(s1.date)}` : "";
+  const t2 = s2 ? `2차 ${calcDday(s2.date)}` : "";
+  document.getElementById("topDday").textContent = [t1, t2].filter(Boolean).join(" · ");
+}
+
+// Sidebar (Direct Subject Selection!)
+function renderSidebar() {
+  const s1List = state.subjects.filter(s => s.stage === "1차");
+  const s2List = state.subjects.filter(s => s.stage === "2차");
+
+  const renderSubjBtn = s => {
+    const done = s.topics.filter(t => t.status === "done").length;
+    const isActive = currentView === "study" && activeSubjId === s.id;
+    return `
+      <button class="side-item ${isActive ? 'active' : ''}" onclick="openSubject('${s.id}')">
+        <span class="side-left">
+          <span class="dot" style="background:${s.color};"></span>
+          <span>${s.name}</span>
+        </span>
+        <span class="side-cnt">${done}/${s.topics.length}</span>
+      </button>
+    `;
+  };
+
+  document.getElementById("sidebar").innerHTML = `
+    <button class="side-item ${currentView==='dash'?'active':''}" onclick="openView('dash')">
+      <span class="side-left"><span>🏠</span><span>학습 대시보드</span></span>
+    </button>
+
+    <div class="nav-section-label">1차 시험 (과목 바로가기)</div>
+    ${s1List.map(renderSubjBtn).join("")}
+
+    <div class="nav-section-label">2차 시험 (과목 바로가기)</div>
+    ${s2List.map(renderSubjBtn).join("")}
+
+    <div class="nav-section-label">성적 · 일정 · 관리</div>
+    <button class="side-item ${currentView==='mock'?'active':''}" onclick="openView('mock')">
+      <span class="side-left"><span>📈</span><span>모의고사 성적·그래프</span></span>
+    </button>
+    <button class="side-item ${currentView==='plan'?'active':''}" onclick="openView('plan')">
+      <span class="side-left"><span>🗓</span><span>시험일정 · 일일계획</span></span>
+    </button>
+    <button class="side-item" onclick="closeSidebar(); openPrintModal('subject')">
+      <span class="side-left"><span>🖨</span><span>학습노트 · 두문자 출력</span></span>
+    </button>
+    <button class="side-item ${currentView==='backup'?'active':''}" onclick="openView('backup')">
+      <span class="side-left"><span>💾</span><span>데이터 백업 · 복원</span></span>
+    </button>
+  `;
+}
+
+function openSidebar() {
+  document.getElementById("sidebar").classList.add("open");
+  document.getElementById("sidebarBackdrop").classList.add("open");
+}
+function closeSidebar() {
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("sidebarBackdrop").classList.remove("open");
+}
+document.getElementById("menuToggleBtn").addEventListener("click", () => {
+  const sb = document.getElementById("sidebar");
+  sb.classList.contains("open") ? closeSidebar() : openSidebar();
+});
+
+function openView(viewName) {
+  currentView = viewName;
+  closeSidebar();
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + viewName));
+  renderSidebar();
+  if (viewName === "dash") renderDashboard();
+  if (viewName === "study") renderStudyView();
+  if (viewName === "mock") renderMockView();
+  if (viewName === "plan") renderPlanView();
+}
+
+function openSubject(subjId, topicId = null) {
+  activeSubjId = subjId;
+  activeGroup = "ALL";
+  activeTopicId = topicId;
+  searchQuery = "";
+  state.lastStudy.subjId = subjId;
+  if (topicId) state.lastStudy.topicId = topicId;
+  saveState();
+  openView("study");
+}
+
+function resumeLastStudy() {
+  const ls = state.lastStudy || { subjId: "c1_civil", topicId: null };
+  openSubject(ls.subjId, ls.topicId);
+}
+
+// Dashboard
+function renderDashboard() {
+  updateTopDday();
+  let total = 0, done = 0, weak = 0, noted = 0;
+  state.subjects.forEach(s => {
+    s.topics.forEach(t => {
+      total++;
+      if (t.status === "done") done++;
+      if (t.status === "weak") weak++;
+      if ((t.f1||"").trim() || (t.f2||"").trim() || (t.f3||"").trim() || (t.f4||"").trim()) noted++;
+    });
+  });
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  const quote = QUOTES[new Date().getDate() % QUOTES.length];
+  const lastSubj = state.subjects.find(s => s.id === (state.lastStudy?.subjId)) || state.subjects[0];
+
+  const tKey = todayStr();
+  const todos = state.todos[tKey] || [];
+
+  document.getElementById("view-dash").innerHTML = `
+    <div class="hero-banner">
+      <div>
+        <div class="hero-kicker">2027 제15회 일반행정사 최종 합격 프로젝트</div>
+        <h1 class="hero-title">오늘도 한 걸음, ${lastSubj.stage} ${lastSubj.name}부터 시작해 볼까요?</h1>
+        <p class="hero-quote">"${quote}"</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-gold" onclick="resumeLastStudy()">▶ 이어서 공부하기</button>
+        <button class="btn" style="background:rgba(255,255,255,0.14); color:#FFF; border-color:rgba(255,255,255,0.3);" onclick="openView('mock')">📈 성적 그래프</button>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:16px;">
+      <div class="kpi-card">
+        <div class="kpi-label">전체 핵심주제 진도율</div>
+        <div class="kpi-val">${pct}% <span style="font-size:13px; color:var(--muted); font-weight:700;">(${done}/${total})</span></div>
+        <div class="prog-wrap"><div class="prog-bar green" style="width:${pct}%"></div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">노트 정리 완료</div>
+        <div class="kpi-val" style="color:var(--gold-600);">${noted} <span style="font-size:13px; color:var(--muted); font-weight:700;">개</span></div>
+        <div class="kpi-sub">1·2차 핵심주제 노트 작성 현황</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">집중 복습(취약 주제)</div>
+        <div class="kpi-val" style="color:var(--danger);">${weak} <span style="font-size:13px; color:var(--muted); font-weight:700;">개</span></div>
+        <div class="kpi-sub">과목별 취약 필터로 바로 복습</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">오늘 누적 공부시간</div>
+        <div class="kpi-val">${formatDurationShort(getTodaySeconds())}</div>
+        <div class="kpi-sub">${tKey} 기준</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <div class="card-title">
+          <span>📅 시험 주요 일정 & D-Day</span>
+          <button class="btn btn-sm" onclick="openView('plan')">일정 편집</button>
+        </div>
+        ${state.schedules.map(sc => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
+            <div>
+              <span style="font-weight:700; font-size:14px;">${escapeHtml(sc.name)}</span>
+              <span style="font-size:12px; color:var(--muted); margin-left:8px;">${sc.date}</span>
+            </div>
+            <span class="badge ${sc.pin ? 'st-ing' : 'st-none'}" style="font-size:12px;">${calcDday(sc.date)}</span>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>✅ 오늘의 학습 계획</span>
+          <span style="font-size:12.5px; color:var(--gold-600); font-weight:800;">${todos.filter(x=>x.done).length}/${todos.length} 완료</span>
+        </div>
+        <div style="display:flex; gap:6px; margin-bottom:12px;">
+          <input type="text" class="input" id="quickTodoInput" placeholder="오늘 공부할 목표 입력 (예: 행정절차법 사전통지 5개 암기)">
+          <button class="btn btn-primary" onclick="addQuickTodo()">추가</button>
+        </div>
+        ${todos.length ? todos.map(item => `
+          <div class="todo-item ${item.done ? 'done' : ''}">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; flex:1;">
+              <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleTodo('${tKey}','${item.id}')">
+              <span class="todo-text" style="font-size:14px;">${escapeHtml(item.text)}</span>
+            </label>
+            <button class="btn btn-sm" onclick="deleteTodo('${tKey}','${item.id}')">삭제</button>
+          </div>
+        `).join("") : `<div style="font-size:13.5px; color:var(--muted); padding:14px 0;">오늘의 첫 학습 목표를 등록해 보세요.</div>`}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📚 7과목별 핵심주제 진도 현황</span>
+        <span style="font-size:12px; color:var(--muted);">카드를 누르면 해당 과목으로 바로 이동합니다</span>
+      </div>
+      <div class="grid-2">
+        ${state.subjects.map(s => {
+          const tCnt = s.topics.length;
+          const dCnt = s.topics.filter(t => t.status === "done").length;
+          const wCnt = s.topics.filter(t => t.status === "weak").length;
+          const p = tCnt ? Math.round((dCnt / tCnt) * 100) : 0;
+          return `
+            <div style="padding:13px 15px; border:1px solid var(--border); border-radius:11px; cursor:pointer; background:var(--surface-sub);"
+                 onclick="openSubject('${s.id}')">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
+                <div style="display:flex; align-items:center; gap:7px;">
+                  <span class="stage-pill ${s.stage==='1차'?'stage-1':'stage-2'}">${s.stage}</span>
+                  <strong style="color:var(--navy-900); font-size:15px;">${s.name}</strong>
+                </div>
+                <span style="font-size:13px; font-weight:800; color:var(--navy-800);">${dCnt}/${tCnt} (${p}%)</span>
+              </div>
+              <div class="prog-wrap"><div class="prog-bar ${s.stage==='2차'?'gold':''}" style="width:${p}%"></div></div>
+              <div style="font-size:12px; color:var(--muted); margin-top:6px;">취약 주제 ${wCnt}개</div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `;
+}
+
+// Study View (Direct Subject)
+function renderStudyView() {
+  const container = document.getElementById("view-study");
+  const subj = state.subjects.find(s => s.id === activeSubjId) || state.subjects[0];
+  activeSubjId = subj.id;
+  const stage = subj.stage;
+
+  const groups = [];
+  const groupStats = {};
+  subj.topics.forEach(t => {
+    if (!groupStats[t.group]) {
+      groups.push(t.group);
+      groupStats[t.group] = { total: 0, done: 0 };
+    }
+    groupStats[t.group].total++;
+    if (t.status === "done") groupStats[t.group].done++;
+  });
+
+  if (activeGroup !== "ALL" && activeGroup !== "WEAK" && !groupStats[activeGroup]) {
+    activeGroup = "ALL";
+  }
+
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = subj.topics.filter(t => {
+    if (activeGroup === "WEAK" && t.status !== "weak") return false;
+    if (activeGroup !== "ALL" && activeGroup !== "WEAK" && t.group !== activeGroup) return false;
+    if (q && !t.title.toLowerCase().includes(q) && !t.group.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  let curTopic = filtered.find(t => t.id === activeTopicId) || filtered[0] || null;
+  activeTopicId = curTopic ? curTopic.id : null;
+
+  const doneAll = subj.topics.filter(t => t.status === "done").length;
+  const weakCount = subj.topics.filter(t => t.status === "weak").length;
+
+  container.innerHTML = `
+    <div class="study-header-bar">
+      <div class="study-subj-heading">
+        <span class="stage-pill ${stage==='1차'?'stage-1':'stage-2'}">${stage} 시험</span>
+        <span class="study-subj-name">${subj.name}</span>
+        <span style="font-size:13px; font-weight:700; color:var(--muted);">완료 ${doneAll}/${subj.topics.length}</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="openPrintModal('subject')">🖨 출력 / 두문자 암기장</button>
+        <button class="btn btn-gold btn-sm" onclick="openAddTopicModal()">+ 새 주제 추가</button>
+      </div>
+    </div>
+
+    <div class="group-bar">
+      <button class="group-chip ${activeGroup==='ALL'?'active':''}" onclick="selectStudyGroup('ALL')">전체 (${subj.topics.length})</button>
+      <button class="group-chip weak-chip ${activeGroup==='WEAK'?'active':''}" onclick="selectStudyGroup('WEAK')">취약 (${weakCount})</button>
+      ${groups.map(g => `
+        <button class="group-chip ${activeGroup===g?'active':''}" onclick="selectStudyGroup('${escapeAttr(g)}')">
+          ${escapeHtml(g)} (${groupStats[g].done}/${groupStats[g].total})
+        </button>
+      `).join("")}
+    </div>
+
+    <div class="study-split">
+      <div class="topic-panel">
+        <div class="topic-tools">
+          <input type="text" class="input" placeholder="현재 과목 주제 검색..." value="${escapeAttr(searchQuery)}"
+                 oninput="onSearchStudy(this.value)">
+          <div class="topic-select-bar">
+            <div style="display:flex; gap:4px;">
+              <button class="btn btn-sm" onclick="selectAllFiltered()">목록 선택</button>
+              <button class="btn btn-sm" onclick="clearSelectedTopics()">해제</button>
+            </div>
+            <button class="btn btn-sm btn-primary" onclick="openPrintModal('selected')">선택 출력 (${selectedTopicIds.size})</button>
+          </div>
+        </div>
+        <div class="topic-list">
+          ${filtered.length ? filtered.map(t => {
+            const hasNote = (t.f1||"").trim() || (t.f2||"").trim() || (t.f3||"").trim() || (t.f4||"").trim();
+            const stLabel = {none:"미학습", ing:"학습중", done:"완료", weak:"취약"}[t.status];
+            return `
+              <div class="topic-item ${curTopic && curTopic.id === t.id ? 'active' : ''}" onclick="selectTopic('${t.id}')">
+                <div style="display:flex; align-items:flex-start; flex:1; min-width:0;">
+                  <input type="checkbox" class="topic-check" ${selectedTopicIds.has(t.id) ? 'checked' : ''} onclick="event.stopPropagation(); toggleSelectTopic('${t.id}')">
+                  <div class="topic-item-title">${escapeHtml(t.title)}</div>
+                </div>
+                <div class="topic-meta">
+                  ${hasNote ? '<span class="note-dot" title="노트 있음"></span>' : ''}
+                  <span class="badge st-${t.status}">${stLabel}</span>
+                </div>
+              </div>
+            `;
+          }).join("") : `<div style="padding:24px; text-align:center; color:var(--muted); font-size:13.5px;">해당 조건의 주제가 없습니다.</div>`}
+        </div>
+      </div>
+
+      <div class="editor-panel">
+        ${curTopic ? renderEditorHtml(stage, curTopic) : `<div style="padding:40px; text-align:center; color:var(--muted);">좌측 목록에서 주제를 선택하세요.</div>`}
+      </div>
+    </div>
+  `;
+}
+
+function renderEditorHtml(stage, t) {
+  const fields = stage === "1차"
+    ? [
+        { key: "f1", label: "중요 내용", tag: "핵심 개념·요건·효과", tall: true, ph: "조문 구조, 핵심 개념, 성립 요건 및 효과를 정리하세요." },
+        { key: "f2", label: "핵심 지문", tag: "기출·OX 정오판별", tall: false, ph: "자주 출제되는 기출 지문이나 함정 선지를 정리하세요." },
+        { key: "f3", label: "암기할 내용", tag: "숫자·기한·예외", tall: false, ph: "반드시 외워야 할 기간, 숫자, 예외 조항을 적어두세요." },
+        { key: "f4", label: "기타 학습노트", tag: "메모·오답", tall: false, ph: "추가 메모나 헷갈리는 비교 개념을 자유롭게 기록하세요." }
+      ]
+    : [
+        { key: "f1", label: "목차에 따른 중요 내용", tag: "의의·근거·요건·효과·사안적용", tall: true, ph: "Ⅰ. 서설 / Ⅱ. 요건 / Ⅲ. 효과 / Ⅳ. 결어 순으로 답안 목차와 핵심 키워드를 정리하세요." },
+        { key: "f2", label: "핵심 판례", tag: "대법원 판례·법리", tall: false, ph: "사례형·논술형 답안에 현출할 대법원 판례의 핵심 문구를 정리하세요." },
+        { key: "f3", label: "두문자 암기", tag: "암기코드·키워드", tall: false, ph: "목차와 요건을 빠르게 떠올릴 수 있는 두문자를 적어두세요." },
+        { key: "f4", label: "기타 내용 및 학습노트", tag: "보충·최신개정", tall: false, ph: "출제 포인트, 주의사항, 관련 조문 등을 자유롭게 기록하세요." }
+      ];
+
+  return `
+    <div class="editor-header">
+      <div class="editor-title-row">
+        <input type="text" class="editor-title-input" value="${escapeAttr(t.title)}"
+               onchange="updateTopicField('${t.id}','title', this.value)">
+        <span id="saveIndicator" style="font-size:12px; color:var(--success); font-weight:700; white-space:nowrap;">자동저장</span>
+      </div>
+      <div class="editor-controls">
+        <div class="status-group">
+          <button class="st-btn ${t.status==='none'?'active':''}" data-st="none" onclick="setTopicStatus('${t.id}','none')">미학습</button>
+          <button class="st-btn ${t.status==='ing'?'active':''}" data-st="ing" onclick="setTopicStatus('${t.id}','ing')">학습중</button>
+          <button class="st-btn ${t.status==='done'?'active':''}" data-st="done" onclick="setTopicStatus('${t.id}','done')">암기완료</button>
+          <button class="st-btn ${t.status==='weak'?'active':''}" data-st="weak" onclick="setTopicStatus('${t.id}','weak')">취약</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span style="font-size:13px; font-weight:800; color:var(--navy-800);">회독 ${t.reads || 0}회</span>
+          <button class="btn btn-sm" onclick="changeReads('${t.id}', 1)">+1</button>
+          <button class="btn btn-sm" onclick="changeReads('${t.id}', -1)">-1</button>
+          <button class="btn btn-sm btn-primary" onclick="openPrintModal('current')">🖨 출력</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteTopic('${t.id}')">삭제</button>
+        </div>
+      </div>
+    </div>
+    <div class="editor-body">
+      <div style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">대주제: <strong style="color:var(--text);">${escapeHtml(t.group)}</strong></div>
+      ${fields.map(f => `
+        <div class="field-box">
+          <div class="field-label">${f.label} <span class="tag">${f.tag}</span></div>
+          <textarea class="textarea ${f.tall ? 'tall' : ''}" placeholder="${f.ph}"
+            oninput="updateTopicField('${t.id}','${f.key}', this.value)">${escapeHtml(t[f.key] || "")}</textarea>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function getTopicObj(topicId) {
+  const subj = state.subjects.find(s => s.id === activeSubjId);
+  return subj ? subj.topics.find(t => t.id === topicId) : null;
+}
+
+function selectStudyGroup(g) { activeGroup = g; activeTopicId = null; renderStudyView(); }
+function onSearchStudy(v) { searchQuery = v; renderStudyView(); }
+function selectTopic(id) {
+  activeTopicId = id;
+  state.lastStudy = { subjId: activeSubjId, topicId: id };
+  saveState();
+  renderStudyView();
+}
+
+function updateTopicField(topicId, field, value) {
+  const t = getTopicObj(topicId);
+  if (!t) return;
+  t[field] = value;
+  saveState();
+  const ind = document.getElementById("saveIndicator");
+  if (ind) {
+    ind.textContent = "저장됨 ✓";
+    setTimeout(() => { if (ind) ind.textContent = "자동저장"; }, 900);
+  }
+  if (field === "title") renderStudyView();
+}
+
+function setTopicStatus(topicId, st) {
+  const t = getTopicObj(topicId);
+  if (!t) return;
+  t.status = st;
+  saveState();
+  renderSidebar();
+  renderStudyView();
+}
+
+function changeReads(topicId, delta) {
+  const t = getTopicObj(topicId);
+  if (!t) return;
+  t.reads = Math.max(0, (t.reads || 0) + delta);
+  saveState();
+  renderStudyView();
+}
+
+function deleteTopic(topicId) {
+  if (!confirm("이 주제를 삭제하시겠습니까? 작성한 노트도 함께 삭제됩니다.")) return;
+  const subj = state.subjects.find(s => s.id === activeSubjId);
+  if (!subj) return;
+  subj.topics = subj.topics.filter(t => t.id !== topicId);
+  activeTopicId = null;
+  saveState();
+  renderSidebar();
+  renderStudyView();
+}
+
+// Add Topic Modal
+function openAddTopicModal() {
+  const subj = state.subjects.find(s => s.id === activeSubjId);
+  const groups = [...new Set(subj.topics.map(t => t.group))];
+  const sel = document.getElementById("newTopicGroupSelect");
+  sel.innerHTML = groups.map(g => `<option value="${escapeAttr(g)}">${escapeHtml(g)}</option>`).join("");
+  if (activeGroup !== "ALL" && activeGroup !== "WEAK") sel.value = activeGroup;
+  document.getElementById("newTopicCustomGroup").value = "";
+  document.getElementById("newTopicTitle").value = "";
+  document.getElementById("addTopicModal").classList.add("open");
+}
+function closeAddTopicModal() { document.getElementById("addTopicModal").classList.remove("open"); }
+function confirmAddTopic() {
+  const customG = document.getElementById("newTopicCustomGroup").value.trim();
+  const group = customG || document.getElementById("newTopicGroupSelect").value || "기타 대주제";
+  const title = document.getElementById("newTopicTitle").value.trim();
+  if (!title) { alert("핵심주제 제목을 입력하세요."); return; }
+  const subj = state.subjects.find(s => s.id === activeSubjId);
+  const newId = `${subj.id}_${Date.now()}`;
+  subj.topics.push({ id: newId, group, title, status: "none", reads: 0, f1: "", f2: "", f3: "", f4: "" });
+  activeGroup = group;
+  activeTopicId = newId;
+  saveState();
+  closeAddTopicModal();
+  renderSidebar();
+  renderStudyView();
+}
+
+// Mock Exam View + SVG Charts
+function setMockStage(st) {
+  mockStage = st;
+  document.getElementById("mockTab1").className = "btn btn-sm " + (st === "1차" ? "btn-primary" : "");
+  document.getElementById("mockTab2").className = "btn btn-sm " + (st === "2차" ? "btn-primary" : "");
+  renderMockView();
+}
+
+function renderMockView() {
+  const rows = state.mocks[mockStage];
+  const cols = mockStage === "1차"
+    ? [{k:"s1", n:"민법총칙", c:"#1B365D"}, {k:"s2", n:"행정법", c:"#254E70"}, {k:"s3", n:"행정학개론", c:"#0D7A5F"}]
+    : [{k:"s1", n:"민법(계약)", c:"#7C2D12"}, {k:"s2", n:"행정절차론", c:"#4C1D95"}, {k:"s3", n:"사무관리론", c:"#0D7A5F"}, {k:"s4", n:"행정사실무법", c:"#C8961E"}];
+
+  let validRounds = 0, sumAvg = 0, passCnt = 0;
+  const subjSums = cols.map(() => ({sum:0, cnt:0}));
+  const roundAvgs = [];
+
+  const bodyHtml = rows.map((r, i) => {
+    const nums = cols.map((c, ci) => {
+      const v = parseFloat(r[c.k]);
+      if (!isNaN(v)) { subjSums[ci].sum += v; subjSums[ci].cnt++; }
+      return v;
+    });
+    const filled = nums.filter(n => !isNaN(n));
+    const avg = filled.length === cols.length ? (filled.reduce((a,b)=>a+b,0)/cols.length) : null;
+    roundAvgs.push({ round: r.round, avg });
+    const failSubj = filled.some(n => n < 40);
+    let badge = `<span class="badge st-none">-</span>`;
+    if (avg !== null) {
+      validRounds++;
+      sumAvg += avg;
+      const isPass = avg >= 60 && !failSubj;
+      if (isPass) passCnt++;
+      badge = isPass
+        ? `<span class="badge st-done">합격</span>`
+        : `<span class="badge st-weak">${failSubj ? '과락' : '불합격'}</span>`;
+    }
+    return `
+      <tr>
+        <td style="font-weight:800; color:var(--navy-900);">${r.round}회</td>
+        ${cols.map(c => `<td><input type="number" min="0" max="100" class="score-in" value="${r[c.k]}" onchange="updateMockScore('${mockStage}',${i},'${c.k}',this.value)"></td>`).join("")}
+        <td style="font-weight:800;">${avg !== null ? avg.toFixed(1) : '-'}</td>
+        <td>${badge}</td>
+        <td><input type="text" class="input" style="padding:5px 8px; font-size:12.5px;" placeholder="취약 단원·오답 메모" value="${escapeAttr(r.memo||'')}" onchange="updateMockScore('${mockStage}',${i},'memo',this.value)"></td>
+      </tr>
+    `;
+  }).join("");
+
+  document.getElementById("mockStatsBar").innerHTML = `
+    <div style="display:flex; gap:14px; flex-wrap:wrap; padding:11px 14px; background:var(--navy-100); border-radius:10px; font-size:13.5px;">
+      <span>응시 회차: <strong>${validRounds}/12회</strong></span>
+      <span>전체 평균: <strong style="color:var(--navy-900);">${validRounds ? (sumAvg/validRounds).toFixed(1)+'점' : '-'}</strong></span>
+      <span>합격 통과: <strong style="color:var(--success);">${passCnt}회</strong></span>
+    </div>
+  `;
+
+  renderMockLineChart(roundAvgs);
+  renderMockBarChart(cols, subjSums);
+
+  document.getElementById("mockTable").innerHTML = `
+    <thead>
+      <tr>
+        <th style="width:60px;">회차</th>
+        ${cols.map(c => `<th>${c.n}</th>`).join("")}
+        <th style="width:70px;">평균</th>
+        <th style="width:74px;">판정</th>
+        <th>취약점 및 피드백</th>
+      </tr>
+    </thead>
+    <tbody>${bodyHtml}</tbody>
+  `;
+}
+
+function renderMockLineChart(roundAvgs) {
+  const W = 460, H = 195, padL = 34, padR = 16, padT = 18, padB = 26;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const xPos = idx => padL + (idx / 11) * chartW;
+  const yPos = val => padT + chartH - (Math.max(0, Math.min(100, val)) / 100) * chartH;
+
+  const yGrid = [0, 20, 40, 60, 80, 100].map(v => {
+    const y = yPos(v);
+    const isPass = v === 60, isFail = v === 40;
+    const stroke = isPass ? "#0D7A5F" : (isFail ? "#C53030" : "#E2E8F0");
+    const dash = (isPass || isFail) ? 'stroke-dasharray="4,3"' : '';
+    return `
+      <line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${stroke}" stroke-width="${isPass||isFail?1.3:1}" ${dash}/>
+      <text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#64748B">${v}</text>
+    `;
+  }).join("");
+
+  const xLabels = roundAvgs.map((d, i) => `
+    <text x="${xPos(i)}" y="${H-6}" text-anchor="middle" font-size="10" fill="#64748B">${d.round}회</text>
+  `).join("");
+
+  const pts = roundAvgs.map((d, i) => d.avg !== null ? { x: xPos(i), y: yPos(d.avg), val: d.avg } : null).filter(Boolean);
+  let pathHtml = "";
+  if (pts.length >= 2) {
+    const dStr = pts.map((p, idx) => `${idx===0?'M':'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    pathHtml = `<path d="${dStr}" fill="none" stroke="#162D50" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  const dotsHtml = pts.map(p => `
+    <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${p.val>=60?'#0D7A5F':'#C8961E'}" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="${p.x.toFixed(1)}" y="${(p.y-8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#10213B">${p.val.toFixed(0)}</text>
+  `).join("");
+
+  const emptyMsg = pts.length === 0
+    ? `<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="12" fill="#94A3B8">아래 표에 점수를 입력하면 그래프가 자동으로 그려집니다</text>`
+    : "";
+
+  document.getElementById("mockLineChart").innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
+      ${yGrid}${xLabels}${pathHtml}${dotsHtml}${emptyMsg}
+    </svg>
+  `;
+}
+
+function renderMockBarChart(cols, subjSums) {
+  const W = 460, H = 195, padL = 34, padR = 16, padT = 20, padB = 28;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const yPos = val => padT + chartH - (Math.max(0, Math.min(100, val)) / 100) * chartH;
+
+  const yGrid = [0, 40, 60, 80, 100].map(v => {
+    const y = yPos(v);
+    const stroke = v === 60 ? "#0D7A5F" : "#E2E8F0";
+    const dash = v === 60 ? 'stroke-dasharray="4,3"' : '';
+    return `
+      <line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${stroke}" stroke-width="1" ${dash}/>
+      <text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#64748B">${v}</text>
+    `;
+  }).join("");
+
+  const slot = chartW / cols.length;
+  const barW = Math.min(54, slot * 0.48);
+
+  const bars = cols.map((c, i) => {
+    const avg = subjSums[i].cnt ? (subjSums[i].sum / subjSums[i].cnt) : 0;
+    const cx = padL + slot * i + slot / 2;
+    const x = cx - barW / 2;
+    const y = yPos(avg);
+    const h = chartH - (y - padT);
+    return `
+      <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${Math.max(0, h).toFixed(1)}" rx="6" fill="${c.c}"/>
+      <text x="${cx.toFixed(1)}" y="${(y-6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#10213B">${subjSums[i].cnt ? avg.toFixed(1) : '-'}</text>
+      <text x="${cx.toFixed(1)}" y="${H-7}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">${c.n}</text>
+    `;
+  }).join("");
+
+  document.getElementById("mockBarChart").innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
+      ${yGrid}${bars}
+    </svg>
+  `;
+}
+
+function updateMockScore(stage, idx, key, val) {
+  state.mocks[stage][idx][key] = val;
+  saveState();
+  renderMockView();
+}
+
+// Plan & Schedule View
+function renderPlanView() {
+  const picker = document.getElementById("planDatePicker");
+  if (!picker.value) picker.value = todayStr();
+  const selDate = picker.value;
+
+  document.getElementById("scheduleEditorList").innerHTML = state.schedules.map((sc, i) => `
+    <div style="display:flex; gap:6px; align-items:center; margin-bottom:8px;">
+      <input type="text" class="input" value="${escapeAttr(sc.name)}" onchange="updateSchedule(${i},'name',this.value)">
+      <input type="date" class="input" style="width:152px;" value="${sc.date}" onchange="updateSchedule(${i},'date',this.value)">
+      <span class="badge st-ing" style="min-width:58px; text-align:center;">${calcDday(sc.date)}</span>
+      <button class="btn btn-sm btn-danger" onclick="deleteSchedule(${i})">삭제</button>
+    </div>
+  `).join("");
+
+  const secs = (state.studyLogs[selDate] || []).reduce((a, b) => a + (b.seconds || 0), 0);
+  const todos = state.todos[selDate] || [];
+  const doneCnt = todos.filter(t => t.done).length;
+  document.getElementById("planDayStats").textContent = `${selDate} 누적 공부시간: ${formatDurationShort(secs)} · 계획 완료: ${doneCnt}/${todos.length}`;
+
+  document.getElementById("planTodoList").innerHTML = todos.length ? todos.map(item => `
+    <div class="todo-item ${item.done ? 'done' : ''}">
+      <label style="display:flex; align-items:center; gap:8px; cursor:pointer; flex:1;">
+        <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleTodo('${selDate}','${item.id}')">
+        <span class="todo-text" style="font-size:14px;">${escapeHtml(item.text)}</span>
+      </label>
+      <button class="btn btn-sm" onclick="deleteTodo('${selDate}','${item.id}')">삭제</button>
+    </div>
+  `).join("") : `<div style="font-size:13.5px; color:var(--muted); padding:10px 0;">이 날짜에 등록된 계획이 없습니다.</div>`;
+}
+
+function addScheduleRow() {
+  state.schedules.push({ id: "sc_" + Date.now(), name: "새 일정", date: todayStr(), pin: false });
+  saveState(); updateTopDday(); renderPlanView();
+}
+function updateSchedule(i, key, val) {
+  state.schedules[i][key] = val;
+  saveState(); updateTopDday(); renderPlanView();
+}
+function deleteSchedule(i) {
+  state.schedules.splice(i, 1);
+  saveState(); updateTopDday(); renderPlanView();
+}
+
+function addQuickTodo() {
+  const inp = document.getElementById("quickTodoInput");
+  const text = inp.value.trim();
+  if (!text) return;
+  const d = todayStr();
+  if (!state.todos[d]) state.todos[d] = [];
+  state.todos[d].push({ id: "td_" + Date.now(), text, done: false });
+  inp.value = "";
+  saveState(); renderDashboard();
+}
+function addPlanTodo() {
+  const inp = document.getElementById("planTodoInput");
+  const text = inp.value.trim();
+  if (!text) return;
+  const d = document.getElementById("planDatePicker").value || todayStr();
+  if (!state.todos[d]) state.todos[d] = [];
+  state.todos[d].push({ id: "td_" + Date.now(), text, done: false });
+  inp.value = "";
+  saveState(); renderPlanView();
+}
+function toggleTodo(dateKey, id) {
+  const item = (state.todos[dateKey] || []).find(x => x.id === id);
+  if (item) { item.done = !item.done; saveState(); }
+  if (currentView === "dash") renderDashboard();
+  if (currentView === "plan") renderPlanView();
+}
+function deleteTodo(dateKey, id) {
+  state.todos[dateKey] = (state.todos[dateKey] || []).filter(x => x.id !== id);
+  saveState();
+  if (currentView === "dash") renderDashboard();
+  if (currentView === "plan") renderPlanView();
+}
+
+// Timer
+let timerMode = "stopwatch", timerSeconds = 0, timerElapsed = 0, timerRunning = false, timerInterval = null;
+function formatHMS(sec) {
+  const s = Math.max(0, sec);
+  return `${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor((s%3600)/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+}
+function formatDurationShort(sec) {
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
+  return h > 0 ? `${h}시간 ${m}분` : `${m}분`;
+}
+function getTodaySeconds() {
+  return (state.studyLogs[todayStr()] || []).reduce((a, b) => a + (b.seconds || 0), 0);
+}
+function updateTimerUI() {
+  const txt = formatHMS(timerSeconds);
+  document.getElementById("miniTimerText").textContent = txt;
+  document.getElementById("modalTimerDisplay").textContent = txt;
+  document.getElementById("openTimerBtn").classList.toggle("running", timerRunning);
+  document.getElementById("timerStartPauseBtn").textContent = timerRunning ? "일시정지" : "시작";
+}
+function setTimerMode(mode) {
+  stopTimer();
+  timerMode = mode; timerElapsed = 0;
+  timerSeconds = mode === "pomo25" ? 1500 : (mode === "pomo50" ? 3000 : 0);
+  document.getElementById("tModeStop").className = "btn btn-sm " + (mode === "stopwatch" ? "btn-primary" : "");
+  document.getElementById("tModePomo25").className = "btn btn-sm " + (mode === "pomo25" ? "btn-primary" : "");
+  document.getElementById("tModePomo50").className = "btn btn-sm " + (mode === "pomo50" ? "btn-primary" : "");
+  updateTimerUI();
+}
+function toggleTimer() {
+  if (timerRunning) { stopTimer(); return; }
+  timerRunning = true;
+  timerInterval = setInterval(() => {
+    if (timerMode === "stopwatch") { timerSeconds++; timerElapsed++; }
+    else if (timerSeconds > 0) { timerSeconds--; timerElapsed++; }
+    else { stopTimer(); alert("집중 타이머가 완료되었습니다! 오늘 공부시간에 기록하세요."); }
+    updateTimerUI();
+  }, 1000);
+  updateTimerUI();
+}
+function stopTimer() {
+  timerRunning = false;
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  updateTimerUI();
+}
+function resetTimer() { setTimerMode(timerMode); }
+function saveTimerSession() {
+  if (timerElapsed < 10) { alert("최소 10초 이상 공부한 뒤 기록할 수 있습니다."); return; }
+  const subjName = document.getElementById("timerSubjectSelect").value || "전체 학습";
+  const d = todayStr();
+  if (!state.studyLogs[d]) state.studyLogs[d] = [];
+  const now = new Date();
+  state.studyLogs[d].push({ subject: subjName, seconds: timerElapsed, time: `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}` });
+  saveState(); resetTimer(); renderTimerLogs();
+  if (currentView === "dash") renderDashboard();
+  if (currentView === "plan") renderPlanView();
+}
+function renderTimerLogs() {
+  const logs = state.studyLogs[todayStr()] || [];
+  document.getElementById("todayLogList").innerHTML = logs.length
+    ? `<div style="font-weight:700; color:var(--navy-900); margin-bottom:4px;">오늘 기록 (${formatDurationShort(getTodaySeconds())})</div>` +
+      logs.slice().reverse().map(l => `<div>• [${l.time}] ${escapeHtml(l.subject)} — ${formatDurationShort(l.seconds)} (${l.seconds}초)</div>`).join("")
+    : `<div>오늘 기록된 공부 시간이 없습니다.</div>`;
+}
+document.getElementById("openTimerBtn").addEventListener("click", () => {
+  const sel = document.getElementById("timerSubjectSelect");
+  sel.innerHTML = state.subjects.map(s => `<option value="${s.stage} ${s.name}">${s.stage} ${s.name}</option>`).join("");
+  renderTimerLogs();
+  document.getElementById("timerModal").classList.add("open");
+});
+function closeTimerModal() { document.getElementById("timerModal").classList.remove("open"); }
+
+// Backup
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `행정사합격노트_백업_${todayStr()}.json`;
+  a.click();
+}
+function importBackup(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (!parsed.subjects || !Array.isArray(parsed.subjects)) throw new Error("형식 오류");
+      state = parsed; saveState();
+      alert("백업 데이터를 성공적으로 복원했습니다.");
+      openView("dash");
+    } catch (err) { alert("올바른 백업 파일(.json)이 아닙니다."); }
+  };
+  reader.readAsText(file);
+}
+function resetAllData() {
+  if (!confirm("정말로 모든 학습 노트와 점수를 초기화하시겠습니까?")) return;
+  state = buildInitialState(); saveState(); openView("dash");
+}
+
+function escapeHtml(str) {
+  return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function escapeAttr(str) { return escapeHtml(str).replace(/'/g,"&#39;"); }
+
+
+// Selection & Print Logic
+let selectedTopicIds = new Set();
+let printScope = "current"; // current, selected, subject, all
+let printMode = "full"; // full, mnemonic
+
+function toggleSelectTopic(id) {
+  if (selectedTopicIds.has(id)) selectedTopicIds.delete(id);
+  else selectedTopicIds.add(id);
+  renderStudyView();
+}
+
+function selectAllFiltered() {
+  const subj = state.subjects.find(s => s.id === activeSubjId);
+  if (!subj) return;
+  const q = searchQuery.trim().toLowerCase();
+  subj.topics.forEach(t => {
+    if (activeGroup === "WEAK" && t.status !== "weak") return;
+    if (activeGroup !== "ALL" && activeGroup !== "WEAK" && t.group !== activeGroup) return;
+    if (q && !t.title.toLowerCase().includes(q) && !t.group.toLowerCase().includes(q)) return;
+    selectedTopicIds.add(t.id);
+  });
+  renderStudyView();
+}
+
+function clearSelectedTopics() {
+  selectedTopicIds.clear();
+  renderStudyView();
+}
+
+function openPrintModal(defaultScope) {
+  printScope = defaultScope || (activeTopicId ? "current" : "subject");
+  if (printScope === "selected" && selectedTopicIds.size === 0) {
+    alert("먼저 좌측 목록에서 출력할 주제를 체크박스로 선택해 주세요.");
+    return;
+  }
+  document.getElementById("optScopeSelected").textContent = `선택한 주제 (${selectedTopicIds.size}개)`;
+  document.getElementById("printSkipEmpty").checked = (printScope !== "current");
+  setPrintScope(printScope);
+  setPrintMode(printMode);
+  document.getElementById("printModal").classList.add("open");
+}
+
+function closePrintModal() {
+  document.getElementById("printModal").classList.remove("open");
+}
+
+function setPrintScope(sc) {
+  printScope = sc;
+  document.querySelectorAll("#printScopeGroup .opt-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.scope === sc);
+  });
+  updatePrintPreviewCount();
+}
+
+function setPrintMode(md) {
+  printMode = md;
+  document.querySelectorAll("#printModeGroup .opt-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.mode === md);
+  });
+  updatePrintPreviewCount();
+}
+
+function collectPrintItems() {
+  const skipEmpty = document.getElementById("printSkipEmpty").checked;
+  const result = []; // [{subject, topics: []}]
+  const targetSubjects = (printScope === "all" || printScope === "selected")
+    ? state.subjects
+    : state.subjects.filter(s => s.id === activeSubjId);
+
+  targetSubjects.forEach(s => {
+    let list = s.topics;
+    if (printScope === "current") {
+      list = list.filter(t => t.id === activeTopicId);
+    } else if (printScope === "selected") {
+      list = list.filter(t => selectedTopicIds.has(t.id));
+    }
+    if (skipEmpty) {
+      list = list.filter(t => {
+        if (printMode === "mnemonic") return (t.f3 || "").trim().length > 0;
+        return (t.f1||"").trim() || (t.f2||"").trim() || (t.f3||"").trim() || (t.f4||"").trim();
+      });
+    }
+    if (list.length > 0) result.push({ subject: s, topics: list });
+  });
+  return result;
+}
+
+function updatePrintPreviewCount() {
+  const groups = collectPrintItems();
+  const totalTopics = groups.reduce((acc, g) => acc + g.topics.length, 0);
+  const modeLabel = printMode === "mnemonic" ? "두문자·암기내용만 (암기장 표)" : "전체 학습노트";
+  document.getElementById("printSummaryNote").innerHTML = totalTopics > 0
+    ? `출력 대상: <strong>${groups.length}개 과목 · 총 ${totalTopics}개 주제</strong> (${modeLabel})`
+    : `<span style="color:var(--danger); font-weight:700;">출력할 주제가 없습니다. '비어있는 주제 제외' 체크를 해제하거나 내용을 먼저 기록해 주세요.</span>`;
+}
+
+function buildPrintableMarkup() {
+  const groups = collectPrintItems();
+  const totalTopics = groups.reduce((acc, g) => acc + g.topics.length, 0);
+  if (totalTopics === 0) return "";
+
+  const modeTitle = printMode === "mnemonic" ? "두문자 · 핵심 암기장" : "핵심주제 학습노트";
+  let htmlOut = `
+    <div class="p-header">
+      <h1 class="p-title">2027 제15회 일반행정사 ${modeTitle}</h1>
+      <div class="p-meta">출력일: ${todayStr()} · 총 ${totalTopics}개 주제</div>
+    </div>
+  `;
+
+  groups.forEach(({ subject, topics }) => {
+    htmlOut += `<div class="p-subj-banner">${subject.stage} 시험 · ${escapeHtml(subject.name)} (${topics.length}개 주제)</div>`;
+    if (printMode === "mnemonic") {
+      const colLabel = subject.stage === "2차" ? "두문자 암기" : "암기할 내용";
+      htmlOut += `
+        <table class="p-mnem-table">
+          <thead>
+            <tr>
+              <th style="width:42%;">핵심주제 (대주제)</th>
+              <th style="width:58%;">${colLabel}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${topics.map(t => `
+              <tr>
+                <td><strong>${escapeHtml(t.title)}</strong><div style="font-size:8.2pt; color:#64748B; margin-top:2px;">${escapeHtml(t.group)}</div></td>
+                <td>${escapeHtml((t.f3 || "").trim() || "(미작성)")}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    } else {
+      const labels = subject.stage === "1차"
+        ? [["f1","중요 내용"], ["f2","핵심 지문"], ["f3","암기할 내용"], ["f4","기타 학습노트"]]
+        : [["f1","목차에 따른 중요 내용"], ["f2","핵심 판례"], ["f3","두문자 암기"], ["f4","기타 내용 및 학습노트"]];
+      topics.forEach(t => {
+        const fieldsHtml = labels.map(([k, lbl]) => {
+          const val = (t[k] || "").trim();
+          if (!val) return "";
+          return `<div class="p-field"><div class="p-field-lbl">▪ ${lbl}</div><div class="p-field-val">${escapeHtml(val)}</div></div>`;
+        }).join("") || `<div class="p-field-val" style="color:#94A3B8;">(기록된 내용이 없습니다)</div>`;
+
+        htmlOut += `
+          <div class="p-topic-card">
+            <div class="p-topic-head">
+              <div class="p-topic-title">${escapeHtml(t.title)}</div>
+              <div class="p-topic-group">${escapeHtml(t.group)} · 회독 ${t.reads||0}회</div>
+            </div>
+            ${fieldsHtml}
+          </div>
+        `;
+      });
+    }
+  });
+  return htmlOut;
+}
+
+function executePrintNow() {
+  const markup = buildPrintableMarkup();
+  if (!markup) {
+    alert("출력할 주제가 없습니다. 옵션을 확인해 주세요.");
+    return;
+  }
+  document.getElementById("printArea").innerHTML = markup;
+  closePrintModal();
+  window.print();
+}
+
+function downloadPrintableHtml() {
+  const markup = buildPrintableMarkup();
+  if (!markup) {
+    alert("저장할 주제가 없습니다. 옵션을 확인해 주세요.");
+    return;
+  }
+  const docHtml = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>행정사 학습노트 출력</title><style>
+    @page { size: A4; margin: 14mm 12mm; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #111827; margin: 0; padding: 18px; line-height: 1.5; }
+    .p-header { border-bottom: 2px solid #10213B; padding-bottom: 8px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .p-title { font-size: 17pt; font-weight: 800; color: #10213B; margin: 0; }
+    .p-meta { font-size: 9pt; color: #4B5563; }
+    .p-subj-banner { background: #10213B; color: #FFFFFF; padding: 6px 12px; font-size: 12pt; font-weight: 800; margin: 14px 0 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .p-topic-card { border: 1px solid #CBD5E1; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; break-inside: avoid; }
+    .p-topic-head { display: flex; justify-content: space-between; border-bottom: 1px solid #E2E8F0; padding-bottom: 4px; margin-bottom: 6px; }
+    .p-topic-title { font-size: 11.5pt; font-weight: 800; color: #10213B; }
+    .p-topic-group { font-size: 8.5pt; color: #64748B; }
+    .p-field { margin-bottom: 6px; }
+    .p-field-lbl { font-size: 9pt; font-weight: 800; color: #B07D0A; margin-bottom: 2px; }
+    .p-field-val { font-size: 9.8pt; white-space: pre-wrap; }
+    .p-mnem-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 9.5pt; }
+    .p-mnem-table th { background: #EBF1F8; color: #10213B; border: 1px solid #CBD5E1; padding: 6px 8px; text-align: left; }
+    .p-mnem-table td { border: 1px solid #CBD5E1; padding: 6px 8px; vertical-align: top; white-space: pre-wrap; }
+    .no-print { margin-bottom: 14px; text-align: right; }
+    @media print { .no-print { display: none; } body { padding: 0; } }
+  </style></head><body>
+    <div class="no-print"><button onclick="window.print()" style="padding:8px 16px; background:#10213B; color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer;">🖨 인쇄 / PDF 저장</button></div>
+    ${markup}
+  </body></html>`;
+  const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  const tag = printMode === "mnemonic" ? "두문자암기장" : "학습노트";
+  a.download = `행정사_${tag}_${todayStr()}.html`;
+  a.click();
+}
+
+// Init
+loadState();
+generateAppIcon();
+updateTopDday();
+renderSidebar();
+renderDashboard();
+</script>
+</body>
+</html>
