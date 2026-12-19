@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="행정사 합격노트">
@@ -46,10 +46,12 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Solid opaque root & overscroll lock to prevent iPad top blur */
+/* Solid opaque root & fixed viewport lock to prevent iPadOS top-edge blur */
 html, body {
   margin: 0;
   padding: 0;
+  position: fixed;
+  inset: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -70,9 +72,9 @@ html, body {
   background-color: var(--bg);
 }
 
-/* Opaque iPad status bar cap (NO backdrop-filter) */
+/* Solid white status bar spacer only when OS reports safe-area-inset-top */
 .top-cap {
-  height: var(--safe-top);
+  height: env(safe-area-inset-top, 0px);
   background-color: #FFFFFF;
   flex-shrink: 0;
 }
